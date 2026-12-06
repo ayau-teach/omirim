@@ -1,0 +1,27 @@
+# Render.com үшін: Blueprint ретінде қосуға болады.
+# Ескерту: деректерді сақтау үшін тұрақты диск (disk) керек, ол ақылы жоспарда ғана бар.
+services:
+  - type: web
+    name: menin-omirim
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+      - key: APP_ACCESS_CODE
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

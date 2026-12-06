@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8E5DC">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Менің өмірім">
+<title>Менің өмірім — жеке планер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9F5; --peach:#F8E5DC; --rose:#EFC8B5; --card:#FFFFFF; --beige:#F4E9E1;
+  --brown:#A68B7C; --text:#332923; --border:#D8C6BA; --muted:#8C786C;
+  --c-over:#D9877F; --c-today:#E3A3AE; --c-soon:#F2C4A6; --c-week:#F5E6B3; --c-far:#CFE3C6;
+  --ok:#BFD9B6; --accent:#C98F78;
+  --shadow:0 2px 14px rgba(166,139,124,.09);
+  --r:20px;
+  --f-title:'Cormorant Garamond','Playfair Display',Georgia,'Times New Roman',serif;
+  --f-hand:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --f-body:'Lora',Georgia,'Times New Roman',serif;
+  --f-num:'Cormorant Garamond','Playfair Display',Georgia,serif;
+  --wc-op:.55;
+}
+[data-theme="dark"]{
+  --bg:#241D1A; --peach:#3A2E29; --rose:#6B4E42; --card:#2E2622; --beige:#3A302B;
+  --brown:#CDB2A2; --text:#F2E7E0; --border:#4E423B; --muted:#B19D91;
+  --c-over:#A85E57; --c-today:#A8707B; --c-soon:#A87C62; --c-week:#9A8A5A; --c-far:#5E7A58;
+  --ok:#5E7A58; --accent:#D9A58E;
+  --shadow:0 2px 14px rgba(0,0,0,.25); --wc-op:.18;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--accent)}
+.wc{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--wc-op);overflow:hidden}
+.wc svg{width:100%;height:100%}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:236px;z-index:20;padding:26px 14px 18px;display:flex;flex-direction:column;background:color-mix(in srgb,var(--card) 82%,transparent);border-right:1px solid var(--border);backdrop-filter:blur(6px);overflow-y:auto}
+.brand{padding:0 10px 18px;border-bottom:1px dashed var(--border);margin-bottom:12px}
+.brand-title{font-family:var(--f-title);font-size:30px;font-weight:600;line-height:1}
+.brand-sub{font-family:var(--f-hand);font-size:21px;color:var(--brown);margin-top:2px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:8px 12px;margin:1px 0;border:0;background:none;border-radius:12px;cursor:pointer;text-align:left;font-size:14.5px;color:var(--text);transition:background .2s}
+.nav-item:hover{background:var(--beige)}
+.nav-item.active{background:var(--peach);font-weight:600}
+.ic{width:19px;height:19px;flex:0 0 auto;color:var(--brown)}
+.main{position:relative;z-index:1;margin-left:236px;padding:0 34px 60px;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 0 6px;flex-wrap:wrap}
+.topbar .tb-date{margin-right:auto;font-family:var(--f-hand);font-size:22px;color:var(--brown)}
+.tb-mobile-title{display:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:13px;cursor:pointer}
+#view{max-width:1240px;margin:0 auto;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:10px 0 22px}
+.h-title{font-family:var(--f-title);font-weight:600;font-size:44px;line-height:1.02;margin:0;letter-spacing:.3px}
+.h-hand{font-family:var(--f-hand);font-size:26px;color:var(--brown);margin-top:2px}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);position:relative}
+.card.soft{background:color-mix(in srgb,var(--card) 70%,var(--peach))}
+.card h3{font-family:var(--f-title);font-size:25px;font-weight:600;margin:0 0 10px;line-height:1.15}
+.card h4{font-family:var(--f-title);font-size:20px;font-weight:600;margin:14px 0 8px}
+.hand{font-family:var(--f-hand);font-size:22px;color:var(--brown);line-height:1.1}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-auto{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.span2{grid-column:span 2}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:12px}
+.mt{margin-top:18px}.mt-s{margin-top:8px}.mb{margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:14px;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:background .2s,border-color .2s;white-space:nowrap;line-height:1.2}
+.btn:hover{background:var(--beige)}
+.btn.primary{background:var(--rose);border-color:var(--rose);color:#3a2a22}
+.btn.primary:hover{background:color-mix(in srgb,var(--rose) 85%,#000)}
+[data-theme="dark"] .btn.primary{color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 11px;font-size:13px;border-radius:11px}
+.btn.xs{padding:2px 8px;font-size:12px;border-radius:9px}
+.btn.danger{color:#a5544c;border-color:#e6c1bb}
+.icon-btn{border:0;background:none;cursor:pointer;padding:3px 6px;border-radius:8px;color:var(--muted);font-size:14px;line-height:1}
+.icon-btn:hover{background:var(--beige);color:var(--text)}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=url],input[type=search],input[type=password],select,textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--brown)}
+textarea{resize:vertical;min-height:70px;line-height:1.5}
+.line-input{border:0!important;border-bottom:1px dashed var(--border)!important;border-radius:0!important;background:transparent!important;padding:6px 2px!important}
+label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+label.f>span{display:block;margin-bottom:4px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fgrid .full{grid-column:1/-1}
+.check{width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:1.5px solid var(--brown);background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:transparent;font-size:13px;padding:0;transition:background .2s}
+.check.on{background:var(--rose);border-color:var(--rose);color:#5a3a2c}
+.check.round{border-radius:50%}
+.done-text{text-decoration:line-through;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border)}
+.item:last-child{border-bottom:0}
+.item .grow{flex:1;min-width:0}
+.item .title{word-break:break-word}
+.item .meta{font-size:12px;color:var(--muted)}
+.item .acts{display:flex;gap:2px;opacity:.75}
+.item:hover .acts{opacity:1}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11.5px;background:var(--beige);color:var(--text);border:1px solid transparent;white-space:nowrap}
+.chip.high{background:#F3D1CC} .chip.mid{background:#F7E4CF} .chip.low{background:#E3EBDD}
+[data-theme="dark"] .chip.high{background:#6b423c}[data-theme="dark"] .chip.mid{background:#6a5440}[data-theme="dark"] .chip.low{background:#45553f}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:13.5px}
+.tab.active{background:var(--peach);border-color:var(--rose);font-weight:600}
+.progress{height:8px;background:var(--beige);border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--accent));border-radius:99px;transition:width .4s}
+.big-num{font-family:var(--f-num);font-size:38px;font-weight:600;line-height:1}
+.num{font-family:var(--f-num);font-weight:600}
+.stat{cursor:pointer;transition:transform .2s}
+.stat:hover{transform:translateY(-2px)}
+.stat .lbl{font-size:13px;color:var(--muted);margin-bottom:6px}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:6px}
+.empty{padding:14px;text-align:center;color:var(--muted);font-family:var(--f-hand);font-size:21px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:stretch}
+.greet{font-family:var(--f-title);font-size:48px;font-weight:600;line-height:1.05;margin:4px 0}
+.clock{font-family:var(--f-num);font-size:58px;font-weight:500;line-height:1;letter-spacing:1px}
+.quote{font-family:var(--f-hand);font-size:25px;color:var(--brown);line-height:1.2;margin-top:12px}
+.moods{display:flex;gap:6px;flex-wrap:wrap}
+.mood-btn{border:1px solid var(--border);background:var(--card);border-radius:14px;padding:6px 8px;cursor:pointer;font-size:24px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px}
+.mood-btn small{font-size:10.5px;color:var(--muted);font-family:var(--f-body)}
+.mood-btn.on{background:var(--peach);border-color:var(--rose)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.cal .d{min-height:34px;border-radius:10px;padding:4px;font-size:13px;text-align:center;cursor:pointer;border:1px solid transparent;position:relative}
+.cal .d:hover{background:var(--beige)}
+.cal .d.blank{cursor:default;background:none}
+.cal .d.today{border-color:var(--brown);font-weight:700}
+.cal .d.sel{background:var(--peach)}
+.cal .d .dots{display:flex;gap:2px;justify-content:center;margin-top:2px}
+.cal .d .dots i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cal .d .dots i.dd{background:var(--c-over)}
+.cal.big .d{min-height:96px;text-align:left;border:1px solid var(--border);background:var(--card);padding:6px}
+.cal.big .d .n{font-family:var(--f-num);font-size:19px;font-weight:600}
+.cal.big .d .ev{font-size:11px;line-height:1.25;padding:1px 5px;border-radius:6px;background:var(--beige);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal.big .d .ev.evdl{background:color-mix(in srgb,var(--c-over) 35%,var(--card))}
+.cal.big .d .ev.done{text-decoration:line-through;opacity:.6}
+.cal.big .d.blank{border:0;background:none}
+.cal .d.period{background:#F3C9CF}.cal .d.pred{background:repeating-linear-gradient(45deg,#FBE3D6,#FBE3D6 4px,#F8EDE6 4px,#F8EDE6 8px)}
+[data-theme="dark"] .cal .d.period{background:#7a4a52}[data-theme="dark"] .cal .d.pred{background:#5a4236}
+.cal .d.logged::after{content:'';position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--brown)}
+/* yearly */
+.year-hero{text-align:center;margin:8px 0 26px}
+.year-num{font-family:var(--f-title);font-size:96px;font-weight:600;line-height:.9;letter-spacing:4px}
+.year-hand{font-family:var(--f-hand);font-size:38px;color:var(--brown)}
+.year-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.month-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px 16px 14px;min-height:250px;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;box-shadow:var(--shadow)}
+.month-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(166,139,124,.16)}
+.month-card .mn{font-family:var(--f-title);font-size:27px;font-weight:600;text-align:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px}
+.month-card .lines{flex:1;background-image:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--border) 70%,transparent) 27px 28px);min-height:112px}
+.month-card .mg{display:flex;gap:7px;align-items:center;height:28px;font-size:13.5px;overflow:hidden}
+.month-card .mg .check{width:17px;height:17px;flex-basis:17px;font-size:10px;border-radius:5px}
+.month-card .mg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month-card .imp{margin-top:8px;font-size:12px}
+.month-card .imp div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month-card.current{border-color:var(--brown)}
+/* hours */
+.hours{border-top:1px solid var(--border)}
+.hour{display:grid;grid-template-columns:62px 1fr;border-bottom:1px dashed var(--border);min-height:40px}
+.hour .hl{font-family:var(--f-num);font-size:17px;color:var(--brown);padding:8px 0}
+.hour .hc{padding:4px 0;display:flex;flex-direction:column;gap:3px}
+.hour .hc input{border:0;background:transparent;padding:6px 4px;outline:none;font-size:13.5px;width:100%}
+.hour .hc input::placeholder{color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.hour.now{background:color-mix(in srgb,var(--peach) 55%,transparent);border-radius:8px}
+.tline{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:10px;background:var(--beige);font-size:13.5px}
+.tline .grow{flex:1;min-width:0}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.wday{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:12px;min-height:240px;display:flex;flex-direction:column}
+.wday.today{border-color:var(--brown)}
+.wday .wn{font-family:var(--f-title);font-size:20px;font-weight:600}
+.wday .wdt{font-family:var(--f-hand);font-size:19px;color:var(--brown);margin-top:-4px}
+.wday .wl{flex:1;margin:8px 0}
+.wday .witem{display:flex;gap:6px;align-items:flex-start;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--border)}
+.wday .witem .check{width:17px;height:17px;flex-basis:17px;font-size:10px;border-radius:5px;margin-top:2px}
+.wday input{font-size:13px;padding:6px 8px}
+/* deadlines */
+.dl{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:1px solid var(--border);margin-bottom:10px;background:var(--card);border-left:8px solid var(--c-far)}
+.dl.over{border-left-color:var(--c-over);background:color-mix(in srgb,var(--c-over) 12%,var(--card))}
+.dl.today{border-left-color:var(--c-today);background:color-mix(in srgb,var(--c-today) 14%,var(--card))}
+.dl.soon{border-left-color:var(--c-soon)}
+.dl.week{border-left-color:var(--c-week)}
+.dl.far{border-left-color:var(--c-far)}
+.dl .cd{font-family:var(--f-num);font-size:20px;font-weight:600;text-align:right;white-space:nowrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.dot-over{background:var(--c-over)}.dot-today{background:var(--c-today)}.dot-soon{background:var(--c-soon)}.dot-week{background:var(--c-week)}.dot-far{background:var(--c-far)}
+/* diploma */
+.dip-sec{border:1px solid var(--border);border-radius:18px;background:var(--card);margin-bottom:10px;overflow:hidden}
+.dip-sec .ds-h{display:grid;grid-template-columns:28px 1fr 150px 70px 24px;gap:12px;align-items:center;padding:12px 16px;cursor:pointer}
+.dip-sec .ds-h:hover{background:var(--beige)}
+.dip-sec .ds-b{padding:4px 18px 18px;border-top:1px dashed var(--border)}
+.ds-num{font-family:var(--f-num);font-size:20px;color:var(--brown)}
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-weight:600;text-align:left;color:var(--muted);font-size:12.5px;padding:8px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:8px;border-bottom:1px dashed var(--border);vertical-align:top}
+.timer{font-family:var(--f-num);font-size:52px;font-weight:600;line-height:1;letter-spacing:1px}
+/* books */
+.book{display:flex;gap:14px}
+.cover{width:84px;height:122px;border-radius:10px;flex:0 0 84px;background:linear-gradient(150deg,var(--peach),var(--rose));display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-title);font-size:14px;padding:6px;overflow:hidden;border:1px solid var(--border);color:#5a4035}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover.has-img{padding:0}
+.stars{display:inline-flex;gap:1px}
+.star{border:0;background:none;cursor:pointer;font-size:19px;color:var(--border);padding:0 1px;line-height:1}
+.star.on{color:#E0A87F}
+/* water */
+.glasses{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.glass{width:44px;height:60px}
+.water-big{font-family:var(--f-num);font-size:56px;font-weight:600;line-height:1;text-align:center}
+/* habit table */
+.habit-tbl{border-collapse:separate;border-spacing:3px;font-size:12px}
+.habit-tbl th{font-weight:500;color:var(--muted);min-width:24px;text-align:center}
+.habit-tbl th.hn{text-align:left;min-width:150px;font-size:13.5px;color:var(--text);font-weight:600;white-space:nowrap;padding-right:8px}
+.hcell{width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:var(--card);cursor:pointer;display:block;padding:0}
+.hcell.on{background:var(--rose);border-color:var(--rose)}
+.hcell.auto{background:var(--ok);border-color:var(--ok)}
+.hcell.future{opacity:.45}
+.hcell.today{outline:1.5px solid var(--brown)}
+/* charts */
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--f-body);font-size:10px;fill:var(--muted)}
+.ch-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-top:6px}
+.ch-legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:3px}
+/* goals */
+.goal-img{height:130px;border-radius:14px;background:linear-gradient(140deg,var(--peach),var(--beige));margin:-4px -4px 12px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--f-hand);font-size:24px;color:var(--brown)}
+.goal-img img{width:100%;height:100%;object-fit:cover}
+.vision{columns:3 220px;column-gap:16px}
+.vision .vcard{break-inside:avoid;margin-bottom:16px;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.vision .vcard img{width:100%;display:block}
+.vision .vcard .vc{padding:10px 14px;font-family:var(--f-hand);font-size:23px;line-height:1.1}
+.vision .vph{height:150px;background:linear-gradient(150deg,var(--peach),var(--rose));display:flex;align-items:center;justify-content:center;font-family:var(--f-title);font-size:22px;padding:14px;text-align:center}
+/* finance */
+.fin-sum .big-num{font-size:30px}
+.warn{padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--c-over) 22%,var(--card));border:1px solid var(--c-over);margin-bottom:16px}
+.info{padding:12px 16px;border-radius:16px;background:var(--beige);border:1px solid var(--border);font-size:13.5px}
+.pos{color:#6E8F62}.neg{color:#B0645A}
+[data-theme="dark"] .pos{color:#9fc293}[data-theme="dark"] .neg{color:#e09a90}
+/* pomodoro */
+.pomo-time{font-family:var(--f-num);font-size:76px;font-weight:600;text-align:center;line-height:1}
+/* modal */
+.modal-wrap{position:fixed;inset:0;z-index:100;background:rgba(51,41,35,.32);display:none;align-items:flex-start;justify-content:center;padding:5vh 14px;overflow-y:auto}
+.modal-wrap.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:24px;width:100%;max-width:560px;padding:24px 26px;box-shadow:0 10px 40px rgba(51,41,35,.18);animation:fade .25s}
+.modal.wide{max-width:820px}
+.modal h2{font-family:var(--f-title);font-size:30px;font-weight:600;margin:0 0 14px;line-height:1.1}
+.modal .m-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:14px;z-index:200;opacity:0;pointer-events:none;transition:all .3s;font-size:14px;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.bottom-nav{display:none}
+.sheet{display:none}
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;width:54px;height:54px;border-radius:50%;border:0;background:var(--rose);color:#3a2a22;font-size:28px;cursor:pointer;box-shadow:0 4px 16px rgba(166,139,124,.35)}
+.sec-hidden-note{font-size:12.5px}
+.searchres .item{cursor:pointer}
+.kbd{font-family:var(--f-num)}
+@media (max-width:1100px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .week{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:0 14px 96px}
+  .topbar{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);padding:10px 0}
+  .tb-mobile-title{display:block;font-family:var(--f-title);font-size:24px;font-weight:600;margin-right:auto}
+  .topbar .tb-date{display:none}
+  .h-title{font-size:34px}
+  .card{padding:16px 15px}
+  .cal.big{gap:3px}
+  .h-hand{font-size:22px}
+  .g2,.g3{grid-template-columns:1fr}
+  .g-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .span2{grid-column:auto}
+  .year-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .year-num{font-size:64px}
+  .month-card{min-height:200px;padding:12px}
+  .month-card .mn{font-size:22px}
+  .week{grid-template-columns:1fr}
+  .wday{min-height:auto}
+  .greet{font-size:36px}.clock{font-size:44px}
+  .cal.big .d{min-height:64px;padding:3px}
+  .cal.big .d .ev{font-size:9.5px;padding:0 3px}
+  .cal.big .d .n{font-size:15px}
+  .dip-sec .ds-h{grid-template-columns:24px 1fr 60px 18px}
+  .dip-sec .ds-h .ds-prog{display:none}
+  .fgrid{grid-template-columns:1fr}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+  .bn{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;padding:4px 2px;cursor:pointer;color:var(--muted);border-radius:12px}
+  .bn.active{color:var(--text);background:var(--peach)}
+  .bn .ic{width:22px;height:22px}
+  .sheet.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(51,41,35,.3)}
+  .sheet .sh{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:18px 14px calc(80px + env(safe-area-inset-bottom));max-height:80vh;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sheet .sh button{border:1px solid var(--border);background:var(--bg);border-radius:16px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;cursor:pointer;text-align:center}
+  .fab{bottom:84px;right:16px}
+  .dl{flex-wrap:wrap}
+  .modal{padding:20px 18px}
+}
+@media (max-width:480px){
+  .g4{grid-template-columns:1fr 1fr}
+  .stat .big-num{font-size:28px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .tab{white-space:nowrap}
+}
+/* notifications */
+.rem-bar{position:fixed;top:12px;right:12px;z-index:150;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 24px))}
+.rem{background:var(--card);border:1px solid var(--rose);border-radius:20px;padding:14px 16px;box-shadow:0 8px 28px rgba(166,139,124,.28);animation:fade .3s}
+.rem .rt{font-family:var(--f-title);font-size:21px;font-weight:600;line-height:1.1}
+.rem .rb{font-size:13.5px;margin:4px 0 10px}
+.n-type{display:flex;flex-direction:column;gap:6px}
+.n-type .nh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.n-type.off{opacity:.62}
+.sw{position:relative;width:42px;height:24px;flex:0 0 42px;display:inline-block}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--beige);border:1px solid var(--border);transition:.2s;cursor:pointer}
+.sw i::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--brown);transition:.2s}
+.sw input:checked+i{background:var(--rose);border-color:var(--rose)}
+.sw input:checked+i::after{left:20px;background:#fff}
+.daypick{display:flex;gap:4px;flex-wrap:wrap}
+.daypick label{cursor:pointer}
+.daypick input{display:none}
+.daypick span{display:inline-block;min-width:34px;text-align:center;padding:3px 0;border-radius:9px;border:1px solid var(--border);font-size:12px;background:var(--card)}
+.daypick input:checked+span{background:var(--peach);border-color:var(--rose);font-weight:600}
+.stline{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+.stline:last-child{border-bottom:0}
+.stline b{flex:0 0 22px;text-align:center}
+@media print{
+  .sidebar,.bottom-nav,.topbar,.fab,.no-print,.sheet,.modal-wrap,.toast,.wc{display:none!important}
+  body{background:#fff!important;color:#222!important;font-size:12px}
+  .main{margin:0!important;padding:0!important}
+  .card,.month-card,.wday,.dip-sec,.dl{box-shadow:none!important;break-inside:avoid;background:#fff!important}
+  .year-grid{grid-template-columns:repeat(4,1fr)!important;gap:8px}
+  .month-card{min-height:auto}
+  .grid{gap:10px}
+  a{color:#222}
+  #view{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wc" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="wcf" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14"/>
+    </filter>
+    <filter id="wcf2"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40"/><feGaussianBlur stdDeviation="8"/></filter>
+    <radialGradient id="rg1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EFC8B5" stop-opacity=".95"/><stop offset="1" stop-color="#F8E5DC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3D2C1" stop-opacity=".9"/><stop offset="1" stop-color="#FFF9F5" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g filter="url(#wcf)">
+    <path d="M-80,-40 C160,40 260,180 180,330 C110,460 -40,470 -110,420 Z" fill="#EFC8B5" opacity=".75"/>
+    <path d="M1520,560 C1330,520 1210,640 1250,780 C1280,880 1400,960 1540,940 Z" fill="#EFC8B5" opacity=".7"/>
+    <path d="M1100,-60 C1180,40 1340,60 1500,10 L1500,-80 Z" fill="#F3D2C1" opacity=".8"/>
+    <path d="M-60,760 C120,700 300,760 380,860 C420,920 300,980 -60,960 Z" fill="#F8E5DC" opacity=".9"/>
+  </g>
+  <g filter="url(#wcf2)" fill="none" stroke-linecap="round">
+    <path d="M-40,250 C200,180 360,300 560,240 S900,140 1100,210" stroke="#EFC8B5" stroke-width="26" opacity=".35"/>
+    <path d="M300,880 C520,800 760,860 980,790 S1320,700 1500,760" stroke="#F3D2C1" stroke-width="34" opacity=".35"/>
+  </g>
+  <ellipse cx="1240" cy="260" rx="200" ry="140" fill="url(#rg1)" opacity=".55"/>
+  <ellipse cx="420" cy="620" rx="260" ry="160" fill="url(#rg2)" opacity=".5"/>
+</svg>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-title">Менің өмірім</div><div class="brand-sub">жеке күнделік</div></div>
+  <nav id="nav"></nav>
+</aside>
+
+<main class="main">
+  <header class="topbar no-print">
+    <div class="tb-mobile-title" id="tbTitle">Менің өмірім</div>
+    <div class="tb-date" id="tbDate"></div>
+    <button class="pill" id="pomoPill" data-act="goPomo" style="display:none"></button>
+    <button class="pill" id="dipPill" data-act="go" data-sec="diploma" style="display:none"></button>
+    <button class="pill" data-act="toggleTheme" id="themeBtn" title="Режим"></button>
+  </header>
+  <div id="view"></div>
+</main>
+
+<nav class="bottom-nav no-print" id="bottomNav"></nav>
+<div class="sheet" id="moreSheet" data-act="closeSheet"><div class="sh" id="moreSheetInner"></div></div>
+<button class="fab no-print" data-act="quickAdd" title="Жылдам тапсырма қосу">+</button>
+<div class="modal-wrap" id="modalWrap"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" style="display:none">
+<script>
+'use strict';
+/* ================== ТҰРАҚТЫЛАР ================== */
+const KEY='meninOmirim_v1';
+const MONTHS=['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'];
+const WD=['Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі','Жексенбі'];
+const WDS=['Дс','Сс','Ср','Бс','Жм','Сн','Жк'];
+const TASK_CATS=['Міндетті','Университет','Жұмыс','Диплом','Үй шаруасы','Жеке істер','Қаржы','Демалыс','Кездесу','Басқа'];
+const DAILY_GROUPS=['Міндетті','Университет','Жұмыс','Диплом','Жеке істер','Демалыс','Кездесу'];
+const MAND_CATS=['Жұмыс','Университет','Диплом','Үй шаруасы','Жеке істер','Қаржы','Басқа'];
+const PRIOS={high:'Жоғары',mid:'Орташа',low:'Төмен'};
+const REPEATS={none:'Қайталанбайды',daily:'Күн сайын',weekly:'Апта сайын',monthly:'Ай сайын'};
+const EXP_CATS=['Азық-түлік','Көлік','Киім','Косметика','Білім','Кітаптар','Денсаулық','Демалыс','Сыйлықтар','Жазылымдар','Басқа'];
+const INC_CATS=['Стипендия','Жалақы','Сыйлық','Қосымша табыс','Басқа'];
+const PASTELS=['#EFC8B5','#BCD5E3','#CFE0C3','#D8C3E3','#F3DFA8','#F0B9C2','#C9B3A6','#A9D3C9','#F5D5C2','#B9C4E6','#E2D6C8'];
+const DIP_TOPIC='9-сынып физика сабақтарында проблемалық оқыту технологиясы арқылы оқушылардың жаратылыстану сауаттылығының жоғары деңгейлерін (C, D деңгейлері) дамыту әдістемесі.';
+const DIP_SECTIONS=['Диплом жоспары','Ғылыми әдебиеттерді жинау','Әдебиеттерге шолу','Кіріспе','Теориялық бөлім','Практикалық бөлім','Диагностикалық тест','Анықтаушы эксперимент','Қалыптастырушы эксперимент','Бақылаушы эксперимент','Зерттеу нәтижелерін талдау','Кестелер мен диаграммалар','Қорытынды','Пайдаланылған әдебиеттер','Ғылыми жетекшінің ескертулері','Антиплагиат','Қорғауға арналған презентация','Диплом қорғау'];
+const LIT_STATUS={want:'Оқылмаған',reading:'Оқылуда',done:'Оқылды'};
+const HABITS_DEFAULT=[{id:'h1',name:'Ерте тұру'},{id:'h2',name:'Су ішу',auto:'water'},{id:'h3',name:'Кітап оқу',auto:'read'},{id:'h4',name:'Диплом жазу',auto:'diploma'},{id:'h5',name:'Дене белсенділігі'},{id:'h6',name:'Дұрыс тамақтану'},{id:'h7',name:'Тері күтімі'},{id:'h8',name:'Бөлмені реттеу'},{id:'h9',name:'Уақытында ұйықтау'},{id:'h10',name:'Шығындарды тіркеу',auto:'expense'},{id:'h11',name:'Өзіме уақыт бөлу'}];
+const GOAL_CATS=['Жылдық мақсаттар','Айлық мақсаттар','Білім','Мансап','Қаржы','Денсаулық','Жеке даму','Саяхат','Армандар картасы'];
+const MOODS=[{v:1,e:'😢',t:'Өте нашар'},{v:2,e:'😔',t:'Нашар'},{v:3,e:'😐',t:'Орташа'},{v:4,e:'🙂',t:'Жақсы'},{v:5,e:'😊',t:'Тамаша'}];
+const SYMPTOMS=['Іш ауыруы','Бас ауыруы','Шаршау','Ісіну','Безеу','Тәбет өзгерісі','Ұйқышылдық','Көңіл күйдің құбылуы','Арқа ауыруы','Кеуде ауыруы'];
+const JOURNAL_Q=['Бүгін не істедім?','Бүгінгі жетістігім қандай?','Бүгін не үйрендім?','Не үшін алғыс айтамын?','Нені жақсарта аламын?','Ертең не істеймін?','Бүгін өзіме жеткілікті уақыт бөлдім бе?'];
+const QUOTES=['Кішкентай қадам да — алға жылжу.','Бүгінгі еңбегің — ертеңгі жемісің.','Өзіңе сен: сен ойлағаннан да күштісің.','Асықпа, бірақ тоқтама.','Әр жаңа күн — жаңа мүмкіндік.','Арман жоспарға айналғанда ғана орындала бастайды.','Тамшыдан тама берсе, көл болар.','Еңбек түбі — береке.','Білім — таусылмас қазына.','Сабыр түбі — сары алтын.','Өзіңді аяла: демалыс та жұмыстың бір бөлігі.','Мінсіз болу міндет емес, тұрақты болу маңызды.','Бүгін жазған бір бетің — дипломға жақындаған бір қадамың.','Жақсы әдет — ең сенімді серігің.','Тыныш ой — анық шешім.','Өткенге өкінбе, болашаққа жоспар құр.','Жігер бар жерде жол бар.','Кітап — білім бұлағы.','Орман да бір ағаштан басталады.','Ерінбеген етікші болар.','Шыдамды болсаң, мақсатыңа жетесің.','Өзіңе уақыт бөлу — өзіңе құрмет.','Ақыл — тозбайтын тон, білім — таусылмайтын кен.','Бүгін өзіңе мейірімді бол.','Реттелген күн — тыныш кеш.','Әрбір орындалған тапсырма — кішкентай жеңіс.','Жоспар — арманның картасы.','Қиындық — өсудің белгісі.','Жүз рет естігеннен бір рет көрген артық.','Сенің жолың — сенің қарқының.','Бір күнде емес, күн сайын.'];
+const SECTIONS=[
+ {id:'home',name:'Басты бет',ic:'home'},{id:'daily',name:'Күндік жоспар',ic:'sun'},{id:'weekly',name:'Апталық жоспар',ic:'week'},
+ {id:'monthly',name:'Айлық жоспар',ic:'cal'},{id:'yearly',name:'Жылдық жоспар',ic:'grid'},{id:'mandatory',name:'Міндетті жұмыстар',ic:'list'},
+ {id:'deadlines',name:'Шұғыл дедлайндар',ic:'clock'},{id:'diploma',name:'Дипломдық жұмыс',ic:'cap'},{id:'books',name:'Кітап оқу',ic:'book'},
+ {id:'water',name:'Су ішу',ic:'drop'},{id:'finance',name:'Қаржы',ic:'wallet'},{id:'cycle',name:'Етеккір циклі',ic:'flower'},
+ {id:'habits',name:'Әдеттер',ic:'habit'},{id:'health',name:'Денсаулық',ic:'heart'},{id:'journal',name:'Жеке күнделік',ic:'pen'},
+ {id:'goals',name:'Мақсаттар',ic:'target'},{id:'notes',name:'Жазбалар',ic:'note'},{id:'notify',name:'Хабарландырулар',ic:'bell'},{id:'settings',name:'Баптаулар',ic:'gear'}];
+const ICONS={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ week:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8.5 4v16M15.5 4v16"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ list:'<path d="M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/>',
+ clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ wallet:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2M6 7l9-3.5 1.2 3.5"/>',
+ flower:'<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 10 4 12 3c2 1 2 3 0 6.5M14.5 12c3.5-2 5.5-2 6.5 0-1 2-3 2-6.5 0M12 14.5c2 3.5 2 5.5 0 6.5-2-1-2-3 0-6.5M9.5 12C6 14 4 14 3 12c1-2 3-2 6.5 0"/>',
+ habit:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ note:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+ more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
+};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;
+
+/* ================== УАҚЫТ (UTC+5) ================== */
+const KZ_OFFSET=5*3600*1000;
+const pad=n=>String(n).padStart(2,'0');
+const kz=(d=new Date())=>new Date(d.getTime()+KZ_OFFSET);
+const ymd=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
+const todayStr=()=>ymd(kz());
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const addDays=(s,n)=>{const d=parseD(s);d.setUTCDate(d.getUTCDate()+n);return ymd(d)};
+const dow=s=>(parseD(s).getUTCDay()+6)%7;
+const diffDays=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
+const weekStart=s=>addDays(s,-dow(s));
+const ymKey=(y,m)=>y+'-'+pad(m+1);
+const daysIn=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();
+const dstr=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
+function fmtDate(s,withWd){if(!s)return '';const d=parseD(s);return (withWd?WD[dow(s)]+', ':'')+d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function fmtShort(s){if(!s)return '';const d=parseD(s);return d.getUTCDate()+' '+MONTHS[d.getUTCMonth()].slice(0,3).toLowerCase()}
+const dueTs=(date,time)=>{const [y,m,d]=date.split('-').map(Number);const [hh,mm]=(time||'23:59').split(':').map(Number);return Date.UTC(y,m-1,d,hh||0,mm||0)-KZ_OFFSET};
+const isValidDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+
+/* ================== КӨМЕКШІЛЕР ================== */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.').replace(/\s/g,''));return isFinite(n)?n:0};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const money=n=>(n<0?'−':'')+String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
+const pct=(a,b)=>b>0?Math.round(a/b*100):0;
+const $=s=>document.querySelector(s);
+const opts=(arr,val)=>arr.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(t)}</option>`}).join('');
+const objOpts=(obj,val)=>opts(Object.entries(obj),val);
+const safeUrl=u=>{u=String(u||'').trim();if(!u)return '';if(/^(https?:|data:image\/)/i.test(u))return u;if(/^[\w.-]+\.[a-z]{2,}/i.test(u))return 'https://'+u;return ''};
+function progress(p){return `<div class="progress"><i style="width:${clamp(p,0,100)}%"></i></div>`}
+function ring(p,size=74,label){const r=(size-10)/2,c=2*Math.PI*r,o=c*(1-clamp(p,0,100)/100);return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--beige)" stroke-width="7"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--rose)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}"stroke-dashoffset="${o.toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" style="font-family:var(--f-num);font-size:${size/4}px;font-weight:600;fill:var(--text)">${label??(Math.round(p)+'%')}</text></svg>`}
+function check(on,act,attrs=''){return `<button type="button" class="check${on?' on':''}" data-act="${act}" ${attrs} aria-pressed="${on?'true':'false'}">✓</button>`}
+function head(title,hand,actions=''){return `<div class="sec-head"><div><h1 class="h-title">${title}</h1>${hand?`<div class="h-hand">${hand}</div>`:''}</div><div class="sec-actions no-print">${actions}<button class="btn ghost sm" data-act="print">Басып шығару / PDF</button></div></div>`}
+function fIn(label,name,val='',type='text',extra=''){return `<label class="f"><span>${label}</span><input type="${type}" name="${name}" value="${esc(val)}" ${extra}></label>`}
+function fSel(label,name,optHtml,extra=''){return `<label class="f"><span>${label}</span><select name="${name}" ${extra}>${optHtml}</select></label>`}
+function fTa(label,name,val='',extra=''){return `<label class="f"><span>${label}</span><textarea name="${name}" ${extra}>${esc(val)}</textarea></label>`}
+function stars(n,act,id){let h='<span class="stars">';for(let i=1;i<=5;i++)h+=`<button type="button" class="star${i<=n?' on':''}" data-act="${act}" data-id="${id}" data-v="${i}">★</button>`;return h+'</span>'}
+function readImage(file,maxW,cb){if(!file)return;if(!/^image\//.test(file.type)){toast('Тек сурет файлын таңдаңыз');return}const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,maxW/img.width);const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};img.onerror=()=>toast('Суретті оқу мүмкін болмады');img.src=fr.result};fr.readAsDataURL(file)}
+function download(name,content,type){const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ================== ДЕРЕКТЕР ================== */
+function notifDefaults(){const all=[0,1,2,3,4,5,6];return{
+ snoozeMin:15,neutralAll:false,skipDone:true,inApp:false,dnd:{on:false,from:'22:00',to:'07:00'},
+ types:{
+  daily:{on:true,time:'08:00',days:all.slice(),again:0},
+  water:{on:true,from:'09:00',to:'21:00',every:120,days:all.slice()},
+  diploma:{on:true,time:'19:00',days:all.slice(),again:0},
+  books:{on:true,time:'20:30',days:all.slice(),again:0},
+  finance:{on:true,time:'21:00',days:all.slice(),again:0},
+  mandatory:{on:true,before:10,allTimed:false},
+  deadlines:{on:true,d7:true,d3:true,d1:true,h1:true},
+  cycle:{on:false,d3:true,d1:true,time:'10:00'},
+  habits:{on:true,time:'21:30',days:all.slice(),again:0},
+  daySum:{on:true,time:'22:00',days:all.slice()},
+  weekSum:{on:true,time:'19:00',days:[6]},
+  monthSum:{on:true,time:'19:00'}}}}
+function defaults(){return{
+ v:1,
+ settings:{name:'',theme:'light',hidden:[],waterGoal:2000,readGoal:20,bookYearGoal:12,hideCycleHome:false,year:null,month:null},
+ tasks:[],topGoals:{},deadlines:[],
+ diploma:{sections:DIP_SECTIONS.map(()=>({deadline:'',pct:0,tasks:[],pages:0,notes:''})),lit:[],timeLog:{},timer:{running:false,start:0},pagesGoal:60},
+ books:[],water:{},
+ finance:{tx:[],budgets:{},mandatory:[],savings:[],goals:[],debts:[],wishlist:[]},
+ cycle:{periods:[],logs:{}},
+ habits:{list:HABITS_DEFAULT.map(h=>({...h})),marks:{}},
+ health:{},journal:{},goals:[],yearly:{},weekly:{},monthly:{},
+ notes:{quick:[],shopping:[],ideas:[],links:[],achievements:[]},
+ pomoLog:{},pomo:{mode:25,left:1500,running:false,endAt:0},notif:notifDefaults()
+}}
+function merge(t,d){for(const k in d){if(t[k]===undefined||(t[k]===null&&d[k]!==null)){t[k]=d[k]}else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&t[k]&&typeof t[k]==='object'&&!Array.isArray(t[k]))merge(t[k],d[k])}return t}
+function normalize(o){
+ o=merge(o,defaults());
+ const secs=o.diploma.sections;while(secs.length<DIP_SECTIONS.length)secs.push({deadline:'',pct:0,tasks:[],pages:0,notes:''});
+ secs.forEach(s=>{if(!Array.isArray(s.tasks))s.tasks=[]});
+ ['tasks','deadlines','books','goals'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
+ return o}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw)return normalize(JSON.parse(raw))}catch(e){console.warn(e)}return defaults()}
+let S=load();
+let saveFailed=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveFailed=false;if(typeof notifSyncSoon==='function')notifSyncSoon()}catch(e){if(!saveFailed)toast('Сақтау мүмкін болмады: браузер жады толды. Суреттерді азайтып көріңіз.');saveFailed=true}}
+
+/* ================== UI КҮЙІ ================== */
+const T0=kz();
+const U={sec:'home',dailyDate:todayStr(),weekOff:0,mY:T0.getUTCFullYear(),mM:T0.getUTCMonth(),year:T0.getUTCFullYear(),
+ cycY:T0.getUTCFullYear(),cycM:T0.getUTCMonth(),habY:T0.getUTCFullYear(),habM:T0.getUTCMonth(),finY:T0.getUTCFullYear(),finM:T0.getUTCMonth(),
+ healthDate:todayStr(),healthRange:7,journalDate:todayStr(),journalQ:'',goalTab:'Барлығы',notesTab:'quick',bookTab:'reading',mandCat:'Барлығы',mandStatus:'all',
+ dipOpen:{},showArchive:false,finTx:'all',waterRange:'week',search:{q:'',type:'all',cat:'all',status:'all'}};
+if(S.settings.year){U.year=S.settings.year;U.mY=S.settings.year}
+if(S.settings.month!==null&&S.settings.month!==undefined&&S.settings.month!==''){U.mM=+S.settings.month}
+
+/* ================== TOAST / MODAL ================== */
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+let modalSave=null;
+function openModal({title,body,onSave,saveText='Сақтау',wide=false,noSave=false,extraFoot=''}){
+ const w=$('#modalWrap');modalSave=onSave||null;
+ w.innerHTML=`<form class="modal${wide?' wide':''}" id="modalForm" novalidate><h2>${title}</h2><div id="modalBody">${body}</div><div class="m-foot">${extraFoot}<button type="button" class="btn ghost" data-act="closeModal">${noSave?'Жабу':'Бас тарту'}</button>${noSave?'':`<button type="button" class="btn primary" data-act="modalSave">${saveText}</button>`}</div></form>`;
+ w.classList.add('open');U.modalRefresh=null;
+ const first=w.querySelector('input:not([type=hidden]):not([type=file]),textarea');if(first&&window.innerWidth>900)setTimeout(()=>first.focus(),40);
+}
+function closeModal(){$('#modalWrap').classList.remove('open');$('#modalWrap').innerHTML='';modalSave=null;U.modalRefresh=null}
+function formData(form){const o={};form.querySelectorAll('input[name],select[name],textarea[name]').forEach(el=>{if(el.type==='checkbox'){if(el.dataset.multi!==undefined){(o[el.name]=o[el.name]||[]);if(el.checked)o[el.name].push(el.value)}else o[el.name]=el.checked}else if(el.type==='file'){}else o[el.name]=el.value.trim()});return o}
+function submitModal(){const f=$('#modalForm');if(!f)return;if(!modalSave){closeModal();return}const fn=modalSave;const r=fn(formData(f),f);if(r!==false){closeModal();commit()}}
+document.addEventListener('submit',e=>{if(e.target.id==='modalForm'){e.preventDefault();submitModal()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.closest&&e.target.closest('#modalForm')&&e.target.tagName==='INPUT'&&e.target.type!=='file'&&!e.target.dataset.enter){e.preventDefault();submitModal()}});
+function confirmBox(text,onYes,yesText='Иә, растаймын'){openModal({title:'Растау',body:`<p>${text}</p>`,saveText:yesText,onSave:()=>{onYes()}})}
+function promptBox(title,label,val,type,onOk){openModal({title,body:fIn(label,'v',val,type,type==='number'?'step="any" min="0"':''),onSave:d=>{if(d.v==='')return false;onOk(d.v)}})}
+$('#modalWrap').addEventListener('mousedown',e=>{if(e.target.id==='modalWrap')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modalWrap').classList.contains('open'))closeModal()});
+
+/* ================== ОҚИҒАЛАР ================== */
+const A={},C={},I={},K={},R={};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){if(el.tagName==='A')e.preventDefault();f(el,e)}});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-ch]');if(el&&C[el.dataset.ch])C[el.dataset.ch](el,e)});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-in]');if(el&&I[el.dataset.in])I[el.dataset.in](el,e)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const el=e.target.closest('[data-enter]');if(el&&K[el.dataset.enter]){e.preventDefault();K[el.dataset.enter](el,e)}});
+let liveT;const liveSave=()=>{clearTimeout(liveT);liveT=setTimeout(save,300)};
+
+function commit(){save();render()}
+function go(sec){if(!SECTIONS.find(s=>s.id===sec))sec='home';U.sec=sec;try{if(location.hash!=='#'+sec)history.replaceState(null,'','#'+sec)}catch(e){}closeSheet();render();window.scrollTo({top:0})}
+function visibleSections(){return SECTIONS.filter(s=>s.id==='home'||s.id==='settings'||!S.settings.hidden.includes(s.id))}
+function renderNav(){
+ const vis=visibleSections();
+ $('#nav').innerHTML=vis.map(s=>`<button class="nav-item${U.sec===s.id?' active':''}" data-act="go" data-sec="${s.id}">${icon(s.ic)}<span>${s.name}</span></button>`).join('');
+ const bn=['home','daily','deadlines','finance'].filter(id=>vis.find(s=>s.id===id));
+ const short={home:'Басты',daily:'Күн',deadlines:'Дедлайн',finance:'Қаржы'};
+ $('#bottomNav').innerHTML=bn.map(id=>{const s=SECTIONS.find(x=>x.id===id);return `<button class="bn${U.sec===id?' active':''}" data-act="go" data-sec="${id}">${icon(s.ic)}<span>${short[id]}</span></button>`}).join('')+`<button class="bn${bn.includes(U.sec)?'':' active'}" data-act="openSheet">${icon('more')}<span>Тағы</span></button>`;
+ $('#moreSheetInner').innerHTML=vis.map(s=>`<button data-act="go" data-sec="${s.id}">${icon(s.ic)}<span>${s.name}</span></button>`).join('');
+ const cur=SECTIONS.find(s=>s.id===U.sec);$('#tbTitle').textContent=cur?cur.name:'Менің өмірім';
+ $('#themeBtn').textContent=S.settings.theme==='dark'?'☀ Ашық режим':'☾ Қараңғы режим';
+}
+function render(){
+ document.documentElement.dataset.theme=S.settings.theme;
+ if(U.sec!=='home'&&U.sec!=='settings'&&S.settings.hidden.includes(U.sec))U.sec='home';
+ renderNav();
+ const v=$('#view');
+ try{v.innerHTML=R[U.sec]()}catch(err){console.error(err);v.innerHTML=`<div class="card"><h3>Қате шықты</h3><p class="muted">${esc(err.message)}</p></div>`}
+ document.title=(SECTIONS.find(s=>s.id===U.sec)||{}).name+' — Менің өмірім';
+ if(U.modalRefresh&&$('#modalWrap').classList.contains('open')){const mb=$('#modalBody');if(mb)mb.innerHTML=U.modalRefresh()}
+ if(U.refocus){const f=document.querySelector(U.refocus);if(f){f.focus();try{const n=f.value.length;f.setSelectionRange(n,n)}catch(e){}}U.refocus=null}
+ tick();
+}
+function closeSheet(){$('#moreSheet').classList.remove('open')}
+A.go=el=>go(el.dataset.sec);
+A.openSheet=()=>$('#moreSheet').classList.add('open');
+A.closeSheet=(el,e)=>{if(e.target.id==='moreSheet')closeSheet()};
+A.closeModal=closeModal;
+A.modalSave=submitModal;
+A.print=()=>window.print();
+A.toggleTheme=()=>{S.settings.theme=S.settings.theme==='dark'?'light':'dark';commit()};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==U.sec){U.sec=SECTIONS.find(s=>s.id===h)?h:'home';render()}});
+
+/* ================== ТАПСЫРМАЛАР ЛОГИКАСЫ ================== */
+function occurs(t,date){
+ if(t.archived||!t.date)return false;
+ const r=t.repeat||'none';
+ if(r==='none')return t.date===date;
+ if(date<t.date)return false;
+ if(t.until&&date>t.until)return false;
+ if(r==='daily')return true;
+ if(r==='weekly')return dow(date)===dow(t.date);
+ if(r==='monthly'){const a=parseD(t.date).getUTCDate(),d=parseD(date);const last=daysIn(d.getUTCFullYear(),d.getUTCMonth());return d.getUTCDate()===Math.min(a,last)}
+ return false}
+const isRep=t=>t.repeat&&t.repeat!=='none';
+const isDone=(t,date)=>isRep(t)?!!(t.doneDates&&t.doneDates[date]):!!t.done;
+function tasksOn(date){return S.tasks.filter(t=>occurs(t,date)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||prioRank(a)-prioRank(b))}
+const prioRank=t=>({high:0,mid:1,low:2}[t.prio]??1);
+function dayStats(date){const ts=tasksOn(date);const d=ts.filter(t=>isDone(t,date)).length;return {total:ts.length,done:d,pct:pct(d,ts.length)}}
+function toggleTask(id,date){const t=S.tasks.find(x=>x.id===id);if(!t)return;if(isRep(t)){t.doneDates=t.doneDates||{};if(t.doneDates[date])delete t.doneDates[date];else t.doneDates[date]=1}else{t.done=!t.done;t.doneAt=t.done?todayStr():null}commit()}
+function taskLine(t,date,opt={}){
+ const dn=isDone(t,date);
+ return `<li class="item">${check(dn,'toggleTask',`data-id="${t.id}" data-date="${date}"`)}<div class="grow"><div class="title${dn?' done-text':''}">${esc(t.title)}</div><div class="meta">${[t.time?esc(t.time):'',opt.showDate?fmtShort(t.date):'',esc(t.cat||''),isRep(t)?'↻ '+REPEATS[t.repeat]:'',t.note?'✎ '+esc(t.note.slice(0,60)):''].filter(Boolean).join(' · ')}</div></div><span class="chip ${t.prio||'mid'}">${PRIOS[t.prio||'mid']}</span><div class="acts no-print">${!isRep(t)&&!dn?`<button class="icon-btn" title="Ертеңге қалдыру" data-act="postpone" data-id="${t.id}">→</button>`:''}<button class="icon-btn" title="Өзгерту" data-act="editTask" data-id="${t.id}">✎</button><button class="icon-btn" title="Өшіру" data-act="delTask" data-id="${t.id}">✕</button></div></li>`}
+function openTaskModal(t,preset={}){
+ const isNew=!t;t=t||{title:'',date:preset.date||U.dailyDate||todayStr(),time:preset.time||'',cat:preset.cat||'Жеке істер',prio:'mid',note:'',repeat:'none',mandatory:!!preset.mandatory};
+ openModal({title:isNew?'Жаңа тапсырма':'Тапсырманы өзгерту',body:`
+  ${fIn('Тапсырма атауы','title',t.title,'text','required maxlength="200"')}
+  <div class="fgrid">${fIn('Күні','date',t.date,'date')}${fIn('Уақыты','time',t.time,'time')}
+  ${fSel('Санат','cat',opts(TASK_CATS,t.cat))}${fSel('Басымдық','prio',objOpts(PRIOS,t.prio))}
+  ${fSel('Қайталану','repeat',objOpts(REPEATS,t.repeat||'none'))}${fSel('Міндетті жұмыс па?','mandatory',opts([['0','Жоқ'],['1','Иә']],t.mandatory?'1':'0'))}</div>
+  ${fTa('Ескертпе','note',t.note)}`,
+  extraFoot:isNew?'':`<button type="button" class="btn danger" data-act="delTask" data-id="${t.id}">Өшіру</button>`,
+  onSave:d=>{if(!d.title){toast('Тапсырма атауын жазыңыз');return false}if(!isValidDate(d.date)){toast('Күнді таңдаңыз');return false}
+   const o={title:d.title,date:d.date,time:d.time,cat:d.cat,prio:d.prio,note:d.note,repeat:d.repeat,mandatory:d.mandatory==='1'};
+   if(isNew)S.tasks.push({id:uid(),done:false,doneDates:{},created:todayStr(),...o});else Object.assign(t,o);
+   toast(isNew?'Тапсырма қосылды':'Өзгерістер сақталды')}})}
+A.toggleTask=el=>toggleTask(el.dataset.id,el.dataset.date);
+A.editTask=el=>{const t=S.tasks.find(x=>x.id===el.dataset.id);if(t)openTaskModal(t)};
+A.addTask=el=>openTaskModal(null,{date:el.dataset.date,cat:el.dataset.cat,time:el.dataset.time,mandatory:el.dataset.mand==='1'});
+A.quickAdd=()=>openTaskModal(null,{date:todayStr()});
+A.delTask=el=>{const id=el.dataset.id;closeModal();confirmBox('Бұл тапсырманы өшіресіз бе?',()=>{S.tasks=S.tasks.filter(t=>t.id!==id);toast('Тапсырма өшірілді')},'Өшіру')};
+A.postpone=el=>{const t=S.tasks.find(x=>x.id===el.dataset.id);if(!t)return;t.movedFrom=t.date;t.date=addDays(t.date,1);toast('Тапсырма ертеңге ауыстырылды');commit()};
+A.archiveTask=el=>{const t=S.tasks.find(x=>x.id===el.dataset.id);if(t){t.archived=!t.archived;commit()}};
+
+/* ================== ДИАГРАММАЛАР ================== */
+function barChart(vals,labels,{h=170,color='var(--rose)',goal=null,fmt=v=>v}={}){
+ const n=vals.length||1,W=Math.max(300,n*26),pl=30,pb=22,pt=14,cw=(W-pl-6)/n;
+ const max=Math.max(1,goal||0,...vals)*1.1;const y=v=>pt+(h-pt-pb)*(1-v/max);
+ let s=`<svg class="chart" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" style="max-height:${h+20}px">`;
+ for(let i=0;i<=3;i++){const v=max/3*i;s+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)" stroke-dasharray="3 4" stroke-width=".7"/><text x="${pl-4}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`}
+ vals.forEach((v,i)=>{const x=pl+i*cw+cw*.18,bw=cw*.64;const yy=y(v);s+=`<rect x="${x}" y="${yy}" width="${bw}" height="${Math.max(0,h-pb-yy)}" rx="${Math.min(5,bw/2)}" fill="${color}"><title>${esc(labels[i])}: ${esc(fmt(v))}</title></rect>`;
+  if(n<=16||i%Math.ceil(n/12)===0)s+=`<text x="${x+bw/2}" y="${h-6}" text-anchor="middle">${esc(labels[i])}</text>`});
+ if(goal)s+=`<line x1="${pl}" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--brown)" stroke-width="1.2" stroke-dasharray="6 4"/>`;
+ return s+'</svg>'}
+function lineChart(series,labels,{h=200,min=0,max=null}={}){
+ const n=labels.length,W=Math.max(320,n*24),pl=30,pb=22,pt=12;
+ const all=series.flatMap(s=>s.values.filter(v=>v!==null&&v!==undefined));
+ const mx=max??Math.max(1,...all)*1.1;const x=i=>pl+(n<=1?0:(W-pl-12)*i/(n-1));const y=v=>pt+(h-pt-pb)*(1-(v-min)/(mx-min||1));
+ let s=`<svg class="chart" viewBox="0 0 ${W} ${h}" style="max-height:${h+20}px">`;
+ for(let i=0;i<=4;i++){const v=min+(mx-min)/4*i;s+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)" stroke-dasharray="3 4" stroke-width=".7"/><text x="${pl-4}" y="${y(v)+3}" text-anchor="end">${Math.round(v*10)/10}</text>`}
+ labels.forEach((l,i)=>{if(n<=14||i%Math.ceil(n/10)===0)s+=`<text x="${x(i)}" y="${h-6}" text-anchor="middle">${esc(l)}</text>`});
+ series.forEach(se=>{let d='',pen=false;se.values.forEach((v,i)=>{if(v===null||v===undefined){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)+' ';pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  se.values.forEach((v,i)=>{if(v!==null&&v!==undefined)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${se.color}"><title>${esc(se.name)} — ${esc(labels[i])}: ${v}</title></circle>`})});
+ return s+'</svg>'+`<div class="ch-legend">${series.map(se=>`<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join('')}</div>`}
+function pieChart(data,size=200){
+ const total=data.reduce((a,b)=>a+b.value,0);if(!total)return '<div class="empty">Әзірге дерек жоқ</div>';
+ const r=size/2-4,cx=size/2,cy=size/2,ir=r*.56;let a0=-Math.PI/2,s=`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="max-width:100%">`;
+ data.forEach(d=>{const frac=d.value/total;if(frac<=0)return;if(frac>=.9999){s+=`<circle cx="${cx}" cy="${cy}" r="${(r+ir)/2}" fill="none" stroke="${d.color}" stroke-width="${r-ir}"><title>${esc(d.label)}</title></circle>`;return}
+  const a1=a0+frac*2*Math.PI,lg=frac>.5?1:0;const p=(rr,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const [x0,y0]=p(r,a0),[x1,y1]=p(r,a1),[x2,y2]=p(ir,a1),[x3,y3]=p(ir,a0);
+  s+=`<path d="M${x0},${y0} A${r},${r} 0 ${lg} 1 ${x1},${y1} L${x2},${y2} A${ir},${ir} 0 ${lg} 0 ${x3},${y3} Z" fill="${d.color}" stroke="var(--card)" stroke-width="1.5"><title>${esc(d.label)}: ${money(d.value)}</title></path>`;a0=a1});
+ s+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" style="font-family:var(--f-num);font-size:${size/9}px;font-weight:600;fill:var(--text)">${money(total)}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" style="font-size:11px;fill:var(--muted)">барлығы</text></svg>`;
+ return s}
+
+/* ================== КҮНТІЗБЕ ТОРЫ ================== */
+function calGrid(y,m,cellFn,cls=''){
+ let h=`<div class="cal ${cls}">`+WDS.map(w=>`<div class="wd">${w}</div>`).join('');
+ const first=dow(dstr(y,m,1));for(let i=0;i<first;i++)h+='<div class="d blank"></div>';
+ const n=daysIn(y,m),t=todayStr();
+ for(let d=1;d<=n;d++){const ds=dstr(y,m,d);const c=cellFn(ds,d)||{};h+=`<div class="d${ds===t?' today':''} ${c.cls||''}" ${c.attrs||''}>${c.html??d}</div>`}
+ return h+'</div>'}
+function monthNav(y,m,act){return `<div class="row no-print"><button class="btn sm ghost" data-act="${act}" data-d="-1">‹</button><span class="num" style="font-size:22px;min-width:170px;text-align:center">${MONTHS[m]} ${y}</span><button class="btn sm ghost" data-act="${act}" data-d="1">›</button></div>`}
+const shiftMonth=(y,m,d)=>{m+=d;while(m<0){m+=12;y--}while(m>11){m-=12;y++}return [y,m]};
+
+/* ================== ЖАЛПЫ ЕСЕПТЕУЛЕР ================== */
+const waterSum=d=>(S.water[d]||[]).reduce((a,b)=>a+b,0);
+const pagesOn=d=>S.books.reduce((a,b)=>a+((b.log||{})[d]||0),0);
+const expensesBetween=(a,b)=>S.finance.tx.filter(x=>x.type==='expense'&&x.date>=a&&x.date<=b).reduce((s,x)=>s+x.amount,0);
+const monthTx=ym=>S.finance.tx.filter(x=>x.date&&x.date.slice(0,7)===ym);
+const monthIncome=ym=>monthTx(ym).filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+const monthExpense=ym=>monthTx(ym).filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+const dipPct=()=>Math.round(S.diploma.sections.reduce((a,s)=>a+num(s.pct),0)/S.diploma.sections.length);
+const dipTimeOn=d=>(S.diploma.timeLog[d]||0)+(S.diploma.timer.running&&todayStr()===d?Math.floor((Date.now()-S.diploma.timer.start)/1000):0);
+function activeDeadlines(){return S.deadlines.filter(d=>!d.archived).sort((a,b)=>dueTs(a.date,a.time)-dueTs(b.date,b.time))}
+function dlStatus(d){const ms=dueTs(d.date,d.time)-Date.now();const t=todayStr();if(ms<0)return {cls:'over',label:'Мерзімі өтті'};if(d.date===t)return {cls:'today',label:'Бүгін аяқталады'};const n=diffDays(t,d.date);if(n<=3)return {cls:'soon',label:'1–3 күн қалды'};if(n<=7)return {cls:'week',label:'4–7 күн қалды'};return {cls:'far',label:'7 күннен көп'}}
+function countdown(ts){let ms=ts-Date.now();const over=ms<0;ms=Math.abs(ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ const txt=d>0?`${d} күн ${h} сағ`:h>0?`${h} сағ ${m} мин`:`${m} мин`;return over?`${txt} бұрын өтті`:`${txt} қалды`}
+function yget(y,m){return (S.yearly[y]&&S.yearly[y][m])||{goals:[],dates:[]}}
+function yset(y,m){S.yearly[y]=S.yearly[y]||{};S.yearly[y][m]=S.yearly[y][m]||{goals:[],dates:[]};const o=S.yearly[y][m];o.goals=o.goals||[];o.dates=o.dates||[];return o}
+function getTop(d){return S.topGoals[d]||[{t:'',done:false},{t:'',done:false},{t:'',done:false}]}
+function setTop(d){if(!S.topGoals[d])S.topGoals[d]=[{t:'',done:false},{t:'',done:false},{t:'',done:false}];return S.topGoals[d]}
+const visible=id=>!S.settings.hidden.includes(id);
+function eventsOn(date){ // календарь үшін байланысқан оқиғалар
+ const ev=[];
+ S.deadlines.filter(d=>d.date===date).forEach(d=>ev.push({type:'dl',t:d.title,done:d.archived}));
+ const dd=parseD(date);const yd=yget(dd.getUTCFullYear(),dd.getUTCMonth());(yd.dates||[]).filter(x=>x.date===date).forEach(x=>ev.push({type:'imp',t:x.t}));
+ S.diploma.sections.forEach((s,i)=>{if(s.deadline===date)ev.push({type:'dl',t:'Диплом: '+DIP_SECTIONS[i],done:num(s.pct)>=100})});
+ S.finance.debts.filter(x=>x.due===date&&!x.done).forEach(x=>ev.push({type:'imp',t:'Қарыз: '+x.person}));
+ return ev}
+
+/* ---- мини тізімдер (апталық/айлық мақсаттар) ---- */
+function mlGet(kind,key,create){
+ if(kind==='week'){if(create&&!S.weekly[key])S.weekly[key]={goals:[],ach:'',sum:''};return (S.weekly[key]||{goals:[]}).goals}
+ if(kind==='month'){const [y,m]=key.split('-').map(Number);return create?yset(y,m).goals:yget(y,m).goals}
+ return []}
+function miniList(kind,key,ph){const L=mlGet(kind,key,false);const done=L.filter(x=>x.done).length;
+ return `<ul class="list">${L.map(g=>`<li class="item">${check(g.done,'mlToggle',`data-kind="${kind}" data-key="${key}" data-id="${g.id}"`)}<div class="grow title${g.done?' done-text':''}">${esc(g.t)}</div><div class="acts no-print"><button class="icon-btn" data-act="mlEdit" data-kind="${kind}" data-key="${key}" data-id="${g.id}">✎</button><button class="icon-btn" data-act="mlDel" data-kind="${kind}" data-key="${key}" data-id="${g.id}">✕</button></div></li>`).join('')}</ul>
+ <input type="text" class="line-input no-print mt-s" placeholder="${ph} (Enter)" data-enter="mlAdd" data-kind="${kind}" data-key="${key}" id="ml-${kind}-${key}">
+ ${L.length?`<div class="small muted mt-s">Орындалды: ${done} / ${L.length} (${pct(done,L.length)}%)</div>`:''}`}
+K.mlAdd=el=>{const v=el.value.trim();if(!v)return;mlGet(el.dataset.kind,el.dataset.key,true).push({id:uid(),t:v,done:false});U.refocus='#'+CSS.escape(el.id);commit()};
+A.mlToggle=el=>{const g=mlGet(el.dataset.kind,el.dataset.key,true).find(x=>x.id===el.dataset.id);if(g){g.done=!g.done;commit()}};
+A.mlDel=el=>{const L=mlGet(el.dataset.kind,el.dataset.key,true);const i=L.findIndex(x=>x.id===el.dataset.id);if(i>-1){L.splice(i,1);commit()}};
+A.mlEdit=el=>{const g=mlGet(el.dataset.kind,el.dataset.key,true).find(x=>x.id===el.dataset.id);if(!g)return;
+ const val=prompt('Мақсатты өзгерту:',g.t);if(val!==null&&val.trim()){g.t=val.trim();commit()}};
+
+/* ================== БАСТЫ БЕТ ================== */
+U.hcY=T0.getUTCFullYear();U.hcM=T0.getUTCMonth();
+R.home=()=>{
+ const t=todayStr(),now=kz(),h=now.getUTCHours();
+ const greet=h>=5&&h<12?'Қайырлы таң!':h>=12&&h<18?'Қайырлы күн!':'Қайырлы кеш!';
+ const idx=((diffDays('2024-01-01',t))%QUOTES.length+QUOTES.length)%QUOTES.length;
+ const top=getTop(t),ds=dayStats(t),dp=dipPct(),w=waterSum(t),wg=S.settings.waterGoal,pg=pagesOn(t),ex=expensesBetween(t,t);
+ const ym=ymKey(now.getUTCFullYear(),now.getUTCMonth()),inc=monthIncome(ym),exm=monthExpense(ym),bal=inc-exm;
+ const dls=activeDeadlines().slice(0,6);const mood=(S.health[t]||{}).mood;
+ const stat=(sec,lbl,val,sub,p)=>visible(sec)?`<div class="card stat" data-act="go" data-sec="${sec}"><div class="lbl">${lbl}</div><div class="big-num">${val}</div>${p!==undefined?`<div class="mt-s">${progress(p)}</div>`:''}<div class="sub">${sub}</div></div>`:'';
+ let cyc='';
+ if(visible('cycle')&&!S.settings.hideCycleHome&&S.cycle.periods.length){const cs=cycleStats();if(cs.next){const n=diffDays(t,cs.next);cyc=`<div class="card soft" data-act="go" data-sec="cycle" style="cursor:pointer"><div class="lbl small muted">Етеккір циклі (болжам)</div><div class="num" style="font-size:24px">${n>0?n+' күннен кейін':n===0?'Бүгін күтілуде':Math.abs(n)+' күн кешігуде'}</div><div class="tiny muted">${fmtDate(cs.next)} · медициналық ақпарат емес</div></div>`}}
+ return `
+ <div class="hero mb">
+  <div class="card soft">
+   <div class="hand">${esc(fmtDate(t,true))}</div>
+   <div class="greet">${greet}${S.settings.name?`<br><span style="font-size:.72em">${esc(S.settings.name)}</span>`:''}</div>
+   <div class="quote">«${esc(QUOTES[idx])}»</div>
+   <div class="row mt no-print"><button class="btn primary" data-act="quickAdd">+ Жылдам тапсырма</button><button class="btn" data-act="go" data-sec="daily">Күндік жоспар</button></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+   <div><div class="small muted">Қазақстан уақыты (UTC+5)</div><div class="clock" id="clock">--:--</div></div>
+   <div class="mt"><div class="small muted mb" style="margin-bottom:8px">Бүгінгі көңіл күйім</div><div class="moods">${MOODS.map(m=>`<button class="mood-btn${mood===m.v?' on':''}" data-act="setMood" data-v="${m.v}" title="${m.t}">${m.e}<small>${m.t}</small></button>`).join('')}</div></div>
+  </div>
+ </div>
+ <div class="grid g-stats mb">
+  ${stat('daily','Күндік жоспар',ds.pct+'%',`${ds.done} / ${ds.total} тапсырма орындалды`,ds.pct)}
+  ${stat('diploma','Диплом',dp+'%','жалпы орындалу',dp)}
+  ${stat('water','Ішілген су',(w/1000).toFixed(w%1000?2:1).replace('.',',')+' л',`мақсат: ${(wg/1000).toString().replace('.',',')} л`,pct(w,wg))}
+  ${stat('books','Бүгін оқылды',pg+' бет',`күндік мақсат: ${S.settings.readGoal} бет`,pct(pg,S.settings.readGoal))}
+  ${stat('finance','Бүгінгі шығын',money(ex),'бүгін тіркелген шығындар')}
+  ${stat('finance','Айлық қалдық',`<span class="${bal<0?'neg':''}">${money(bal)}</span>`,`${MONTHS[now.getUTCMonth()]}: кіріс ${money(inc)} − шығын ${money(exm)}`)}
+ </div>
+ <div class="grid g3">
+  <div class="card"><h3>Бүгінгі басты үш мақсат</h3><div class="hand" style="font-size:19px;margin:-6px 0 8px">ең маңыздысы — осы</div>
+   ${top.map((g,i)=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:6px">${check(g.done,'topToggle',`data-date="${t}" data-i="${i}"`)}<span class="num" style="color:var(--brown)">${i+1}.</span><input type="text" class="line-input${g.done?' done-text':''}" value="${esc(g.t)}" placeholder="Мақсат жазыңыз…" data-in="topGoal" data-date="${t}" data-i="${i}"></div>`).join('')}
+   ${cyc?'<div class="mt">'+cyc+'</div>':''}
+  </div>
+  <div class="card"><div class="row between"><h3>Жақындаған дедлайндар</h3>${visible('deadlines')?'<button class="btn xs no-print" data-act="go" data-sec="deadlines">Барлығы</button>':''}</div>
+   ${dls.length?dls.map(d=>{const st=dlStatus(d);return `<div class="item"><span class="legend"><i class="dot-${st.cls}"></i></span><div class="grow"><div class="title">${esc(d.title)}</div><div class="meta">${fmtShort(d.date)} ${esc(d.time||'')} · <span data-due="${dueTs(d.date,d.time)}">${countdown(dueTs(d.date,d.time))}</span></div></div></div>`}).join(''):'<div class="empty">Жақын дедлайн жоқ</div>'}
+  </div>
+  <div class="card"><div class="row between mb" style="margin-bottom:8px"><h3 style="margin:0">Күнтізбе</h3>${monthNav(U.hcY,U.hcM,'homeCal').replace('min-width:170px','min-width:120px;font-size:17px')}</div>
+   ${calGrid(U.hcY,U.hcM,(ds2,d)=>{const ts=tasksOn(ds2).length,ev=eventsOn(ds2).filter(e=>e.type==='dl'&&!e.done).length;return {attrs:`data-act="openDaily" data-date="${ds2}"`,html:`${d}<div class="dots">${ts?'<i></i>':''}${ev?'<i class="dd"></i>':''}</div>`}})}
+   <div class="legend mt-s"><span><i style="background:var(--accent);border-radius:50%"></i>тапсырма</span><span><i class="dot-over" style="border-radius:50%"></i>дедлайн</span></div>
+  </div>
+ </div>`};
+A.homeCal=el=>{[U.hcY,U.hcM]=shiftMonth(U.hcY,U.hcM,+el.dataset.d);render()};
+A.openDaily=el=>{U.dailyDate=el.dataset.date;closeModal();go('daily')};
+I.topGoal=el=>{const a=setTop(el.dataset.date);a[+el.dataset.i].t=el.value;liveSave()};
+A.topToggle=el=>{const a=setTop(el.dataset.date);const g=a[+el.dataset.i];g.done=!g.done;commit()};
+A.setMood=el=>{const t=todayStr();S.health[t]=S.health[t]||{};const v=+el.dataset.v;S.health[t].mood=S.health[t].mood===v?null:v;commit()};
+
+/* ================== КҮНДІК ЖОСПАР ================== */
+R.daily=()=>{
+ const d=U.dailyDate,ts=tasksOn(d),st=dayStats(d),top=getTop(d),t=todayStr(),nowH=kz().getUTCHours();
+ const byHour={};ts.filter(x=>x.time).forEach(x=>{let hh=parseInt(x.time,10);if(hh<6)hh=6;(byHour[hh]=byHour[hh]||[]).push(x)});
+ let hours='';for(let h=6;h<=23;h++){hours+=`<div class="hour${d===t&&h===nowH?' now':''}"><div class="hl">${pad(h)}:00</div><div class="hc">${(byHour[h]||[]).map(x=>{const dn=isDone(x,d);return `<div class="tline">${check(dn,'toggleTask',`data-id="${x.id}" data-date="${d}"`)}<span class="grow${dn?' done-text':''}">${esc(x.time)} · ${esc(x.title)} <span class="tiny muted">${esc(x.cat)}</span></span><button class="icon-btn no-print" data-act="editTask" data-id="${x.id}">✎</button></div>`}).join('')}<input class="no-print" type="text" placeholder="+ жоспар қосу" data-enter="hourAdd" data-hour="${h}" id="hr-${h}"></div></div>`}
+ const grp=c=>ts.filter(x=>(x.mandatory?'Міндетті':(DAILY_GROUPS.includes(x.cat)?x.cat:'Жеке істер'))===c);
+ const groupsHtml=DAILY_GROUPS.map(c=>{const L=grp(c);return `<div class="card"><div class="row between"><h4 style="margin:0">${c}</h4><button class="btn xs no-print" data-act="addTask" data-date="${d}" data-cat="${c==='Міндетті'?'Жұмыс':c}" ${c==='Міндетті'?'data-mand="1"':''}>+</button></div>${L.length?`<ul class="list">${L.map(x=>taskLine(x,d)).join('')}</ul>`:'<div class="small muted mt-s">Тапсырма жоқ</div>'}</div>`}).join('');
+ const undone=ts.filter(x=>!isRep(x)&&!isDone(x,d));const moved=S.tasks.filter(x=>x.movedFrom===d&&!x.archived);
+ return head('Күндік жоспар',fmtDate(d,true),`<button class="btn sm" data-act="dayShift" data-d="-1">‹ Кеше</button><input type="date" value="${d}" data-ch="dayPick" style="width:auto"><button class="btn sm" data-act="dayShift" data-d="1">Ертең ›</button>${d!==t?'<button class="btn sm" data-act="dayToday">Бүгін</button>':''}<button class="btn primary sm" data-act="addTask" data-date="${d}">+ Тапсырма</button>`)+`
+ <div class="grid g3 mb">
+  <div class="card span2"><h3>Бүгінгі үш маңызды мақсат</h3>${top.map((g,i)=>`<div class="row" style="flex-wrap:nowrap;margin-bottom:6px">${check(g.done,'topToggle',`data-date="${d}" data-i="${i}"`)}<span class="num" style="color:var(--brown);font-size:20px">${i+1}</span><input type="text" class="line-input${g.done?' done-text':''}" value="${esc(g.t)}" placeholder="Маңызды мақсат…" data-in="topGoal" data-date="${d}" data-i="${i}"></div>`).join('')}</div>
+  <div class="card" style="display:flex;align-items:center;gap:16px">${ring(st.pct,96)}<div><div class="hand">орындалу</div><div class="num" style="font-size:22px">${st.done} / ${st.total}</div><div class="small muted">тапсырма орындалды</div></div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h3>Сағаттық жоспар</h3><div class="hand" style="font-size:19px;margin:-6px 0 10px">06:00 — 00:00</div><div class="hours">${hours}</div></div>
+  <div class="stack">${groupsHtml}
+   <div class="card soft"><h4 style="margin-top:0">Ертеңге қалдырылатын тапсырмалар</h4>
+    ${undone.length?`<div class="small muted">Орындалмаған тапсырманың жанындағы «→» батырмасы оны ертеңге ауыстырады.</div><ul class="list">${undone.map(x=>`<li class="item"><div class="grow">${esc(x.title)}<div class="meta">${esc(x.cat)}</div></div><button class="btn xs no-print" data-act="postpone" data-id="${x.id}">Ертеңге →</button></li>`).join('')}</ul>`:'<div class="small muted">Орындалмаған тапсырма жоқ.</div>'}
+    ${moved.length?`<div class="small mt-s"><b>Осы күннен ауыстырылғандар:</b></div><ul class="list">${moved.map(x=>`<li class="item"><div class="grow">${esc(x.title)}</div><span class="tiny muted">→ ${fmtShort(x.date)}</span></li>`).join('')}</ul>`:''}
+   </div>
+  </div>
+ </div>`};
+A.dayShift=el=>{U.dailyDate=addDays(U.dailyDate,+el.dataset.d);render()};
+A.dayToday=()=>{U.dailyDate=todayStr();render()};
+C.dayPick=el=>{if(isValidDate(el.value)){U.dailyDate=el.value;render()}};
+K.hourAdd=el=>{const v=el.value.trim();if(!v)return;S.tasks.push({id:uid(),title:v,date:U.dailyDate,time:pad(+el.dataset.hour)+':00',cat:'Жеке істер',prio:'mid',note:'',repeat:'none',done:false,doneDates:{},created:todayStr()});U.refocus='#'+el.id;commit()};
+
+/* ================== АПТАЛЫҚ ЖОСПАР ================== */
+R.weekly=()=>{
+ const t=todayStr(),ws=addDays(weekStart(t),U.weekOff*7),we=addDays(ws,6);
+ const days=[...Array(7)].map((_,i)=>addDays(ws,i));const stats=days.map(dayStats);
+ const tot=stats.reduce((a,s)=>a+s.total,0),dn=stats.reduce((a,s)=>a+s.done,0);
+ const meet=days.reduce((a,d)=>a+tasksOn(d).filter(x=>x.cat==='Кездесу').length,0);
+ const W=S.weekly[ws]||{goals:[],ach:'',sum:''};
+ const cols=days.map((d,i)=>{const ts=tasksOn(d);return `<div class="wday${d===t?' today':''}"><div class="row between"><div><div class="wn">${WD[i]}</div><div class="wdt">${fmtShort(d)}</div></div><span class="tiny muted">${stats[i].done}/${stats[i].total}</span></div>
+  <div class="wl">${ts.map(x=>{const k=isDone(x,d);return `<div class="witem">${check(k,'toggleTask',`data-id="${x.id}" data-date="${d}"`)}<span style="flex:1;min-width:0;word-break:break-word" class="${k?'done-text':''}">${x.cat==='Кездесу'?'🤝 ':''}${x.time?`<b>${esc(x.time)}</b> `:''}${esc(x.title)}</span><button class="icon-btn no-print" data-act="editTask" data-id="${x.id}">✎</button></div>`}).join('')||'<div class="tiny muted">—</div>'}</div>
+  <input type="text" class="no-print" placeholder="+ тапсырма (Enter)" data-enter="weekAdd" data-date="${d}" id="wk-${d}">
+  <button class="btn xs ghost no-print mt-s" data-act="addTask" data-date="${d}" data-cat="Кездесу">+ кездесу</button></div>`}).join('');
+ return head('Апталық жоспар',`${fmtShort(ws)} — ${fmtDate(we)}`,`<button class="btn sm" data-act="weekShift" data-d="-1">‹ Алдыңғы</button>${U.weekOff?'<button class="btn sm" data-act="weekNow">Осы апта</button>':''}<button class="btn sm" data-act="weekShift" data-d="1">Келесі ›</button>`)+`
+ <div class="week mb">${cols}</div>
+ <div class="grid g3">
+  <div class="card"><h3>Апталық мақсаттар</h3>${miniList('week',ws,'Жаңа мақсат')}</div>
+  <div class="card"><h3>Жетістіктер мен қорытынды</h3>
+   ${fTa('Осы аптадағы жетістіктерім','',W.ach).replace('<textarea','<textarea data-in="weekTxt" data-key="'+ws+'" data-f="ach"')}
+   ${fTa('Апта қорытындысы','',W.sum).replace('<textarea','<textarea data-in="weekTxt" data-key="'+ws+'" data-f="sum"')}</div>
+  <div class="card"><h3>Статистика</h3>
+   <div class="row" style="gap:16px">${ring(pct(dn,tot),84)}<div><div class="num" style="font-size:22px">${dn} / ${tot}</div><div class="small muted">тапсырма орындалды</div><div class="small muted">кездесулер: ${meet}</div></div></div>
+   <div class="mt">${barChart(stats.map(s=>s.pct),WDS,{h:130,fmt:v=>v+'%'})}</div><div class="tiny muted">Күндер бойынша орындалу пайызы</div></div>
+ </div>`};
+A.weekShift=el=>{U.weekOff+=+el.dataset.d;render()};
+A.weekNow=()=>{U.weekOff=0;render()};
+K.weekAdd=el=>{const v=el.value.trim();if(!v)return;S.tasks.push({id:uid(),title:v,date:el.dataset.date,time:'',cat:'Жеке істер',prio:'mid',note:'',repeat:'none',done:false,doneDates:{},created:todayStr()});U.refocus='#'+CSS.escape(el.id);commit()};
+I.weekTxt=el=>{const k=el.dataset.key;S.weekly[k]=S.weekly[k]||{goals:[],ach:'',sum:''};S.weekly[k][el.dataset.f]=el.value;liveSave()};
+
+/* ================== АЙЛЫҚ ЖОСПАР ================== */
+R.monthly=()=>{
+ const y=U.mY,m=U.mM,ym=ymKey(y,m),n=daysIn(y,m),t=todayStr();
+ let tot=0,dn=0,full=0;const per=[];
+ for(let d=1;d<=n;d++){const s=dayStats(dstr(y,m,d));tot+=s.total;dn+=s.done;per.push(s.pct);if(s.total&&s.done===s.total)full++}
+ const dlm=S.deadlines.filter(d=>d.date.slice(0,7)===ym);const M=S.monthly[ym]||{ach:'',sum:''};
+ const cal=calGrid(y,m,(ds)=>{const ts=tasksOn(ds),ev=eventsOn(ds);const items=[...ev.map(e=>`<div class="ev ${e.type==='dl'?'evdl':''}${e.done?' done':''}">${e.type==='dl'?'⏰ ':'★ '}${esc(e.t)}</div>`),...ts.map(x=>`<div class="ev${isDone(x,ds)?' done':''}">${esc(x.title)}</div>`)];
+  return {attrs:`data-act="dayModal" data-date="${ds}"`,html:`<div class="n">${+ds.slice(8)}</div>${items.slice(0,3).join('')}${items.length>3?`<div class="tiny muted">+${items.length-3}</div>`:''}`}},'big');
+ return head('Айлық жоспар',`${MONTHS[m]} ${y}`,monthNav(y,m,'monShift')+'<button class="btn primary sm" data-act="addTask" data-date="'+(t.slice(0,7)===ym?t:ym+'-01')+'">+ Тапсырма</button>')+`
+ <div class="card mb">${cal}<div class="small muted mt-s">Күнді басып, сол күннің тапсырмаларын ашыңыз. ⏰ — дедлайн, ★ — маңызды күн.</div></div>
+ <div class="grid g3">
+  <div class="card"><h3>Айлық мақсаттар</h3><div class="tiny muted" style="margin-top:-6px;margin-bottom:6px">Жылдық жоспардағы осы ай карточкасымен ортақ</div>${miniList('month',y+'-'+m,'Жаңа мақсат')}</div>
+  <div class="card"><h3>Жетістіктер мен қорытынды</h3>
+   ${fTa('Осы айдағы жетістіктерім','',M.ach).replace('<textarea','<textarea data-in="monTxt" data-key="'+ym+'" data-f="ach"')}
+   ${fTa('Ай қорытындысы','',M.sum).replace('<textarea','<textarea data-in="monTxt" data-key="'+ym+'" data-f="sum"')}</div>
+  <div class="card"><h3>Орындалу статистикасы</h3>
+   <div class="row" style="gap:16px">${ring(pct(dn,tot),84)}<div><div class="num" style="font-size:22px">${dn} / ${tot}</div><div class="small muted">тапсырма орындалды</div><div class="small muted">толық орындалған күндер: ${full}</div><div class="small muted">дедлайндар: ${dlm.length} (аяқталды: ${dlm.filter(x=>x.archived).length})</div></div></div>
+   <div class="mt">${barChart(per,per.map((_,i)=>String(i+1)),{h:120,fmt:v=>v+'%'})}</div></div>
+ </div>`};
+A.monShift=el=>{[U.mY,U.mM]=shiftMonth(U.mY,U.mM,+el.dataset.d);render()};
+I.monTxt=el=>{const k=el.dataset.key;S.monthly[k]=S.monthly[k]||{ach:'',sum:''};S.monthly[k][el.dataset.f]=el.value;liveSave()};
+function dayModalBody(date){const ts=tasksOn(date),ev=eventsOn(date);
+ return `<div class="hand">${fmtDate(date,true)}</div>${ev.length?`<h4>Маңызды оқиғалар</h4><ul class="list">${ev.map(e=>`<li class="item"><span>${e.type==='dl'?'⏰':'★'}</span><div class="grow${e.done?' done-text':''}">${esc(e.t)}</div></li>`).join('')}</ul>`:''}
+ <h4>Тапсырмалар</h4>${ts.length?`<ul class="list">${ts.map(x=>taskLine(x,date)).join('')}</ul>`:'<div class="empty">Бұл күнге тапсырма жоқ</div>'}
+ <div class="row mt"><button type="button" class="btn primary sm" data-act="addTask" data-date="${date}">+ Тапсырма қосу</button><button type="button" class="btn sm" data-act="addDeadline" data-date="${date}">+ Дедлайн</button><button type="button" class="btn sm" data-act="openDaily" data-date="${date}">Күндік жоспарды ашу</button></div>`}
+A.dayModal=el=>{const d=el.dataset.date;openModal({title:'Күн жоспары',body:dayModalBody(d),noSave:true,wide:true});U.modalRefresh=()=>dayModalBody(d)};
+
+/* ================== ЖЫЛДЫҚ ЖОСПАР ================== */
+function monthImportant(y,m){const ym=ymKey(y,m);const L=[];
+ S.deadlines.filter(d=>d.date.slice(0,7)===ym).forEach(d=>L.push({date:d.date,t:'⏰ '+d.title,done:d.archived}));
+ (yget(y,m).dates||[]).forEach(x=>L.push({date:x.date,t:'★ '+x.t,id:x.id}));
+ S.diploma.sections.forEach((s,i)=>{if(s.deadline&&s.deadline.slice(0,7)===ym)L.push({date:s.deadline,t:'🎓 '+DIP_SECTIONS[i],done:num(s.pct)>=100})});
+ return L.sort((a,b)=>a.date.localeCompare(b.date))}
+R.yearly=()=>{
+ const y=U.year,now=kz();
+ const cards=MONTHS.map((mn,m)=>{const Y=yget(y,m),G=Y.goals||[],imp=monthImportant(y,m),dn=G.filter(g=>g.done).length;
+  return `<div class="month-card${y===now.getUTCFullYear()&&m===now.getUTCMonth()?' current':''}" data-act="openMonth" data-m="${m}">
+   <div class="mn">${mn}</div>
+   <div class="lines">${G.slice(0,4).map(g=>`<div class="mg">${check(g.done,'mlToggle',`data-kind="month" data-key="${y}-${m}" data-id="${g.id}"`)}<span class="${g.done?'done-text':''}">${esc(g.t)}</span></div>`).join('')}${G.length>4?`<div class="tiny muted">+${G.length-4} мақсат</div>`:''}</div>
+   ${imp.length?`<div class="imp">${imp.slice(0,3).map(x=>`<div class="${x.done?'done-text':''}"><b>${+x.date.slice(8)}</b> ${esc(x.t)}</div>`).join('')}${imp.length>3?`<div class="muted">+${imp.length-3}</div>`:''}</div>`:''}
+   ${G.length?`<div class="mt-s">${progress(pct(dn,G.length))}<div class="tiny muted" style="text-align:right">${dn}/${G.length}</div></div>`:''}
+  </div>`}).join('');
+ const all=MONTHS.flatMap((_,m)=>yget(y,m).goals||[]);const ad=all.filter(g=>g.done).length;
+ return `<div class="sec-head no-print" style="margin-bottom:0"><div class="row"><button class="btn sm" data-act="yearShift" data-d="-1">‹ ${y-1}</button><button class="btn sm" data-act="yearShift" data-d="1">${y+1} ›</button></div><div class="sec-actions"><span class="small muted">Барлық мақсат: ${ad}/${all.length}</span><button class="btn ghost sm" data-act="print">Басып шығару / PDF</button></div></div>
+ <div class="year-hero"><div class="year-num">${y}</div><div class="year-hand">Жылдық жоспар</div></div>
+ <div class="year-grid">${cards}</div>
+ <p class="small muted mt" style="text-align:center">Карточканы басып, айдың толық жоспарын ашыңыз: мақсаттар, маңызды күндер мен дедлайндар.</p>`};
+A.yearShift=el=>{U.year+=+el.dataset.d;render()};
+function monthModalBody(y,m){const imp=monthImportant(y,m);
+ return `<div class="grid g2"><div><h4 style="margin-top:0">Айдың мақсаттары</h4>${miniList('month',y+'-'+m,'Жаңа мақсат')}</div>
+ <div><h4 style="margin-top:0">Маңызды күндер мен дедлайндар</h4>${imp.length?`<ul class="list">${imp.map(x=>`<li class="item"><span class="num" style="min-width:26px">${+x.date.slice(8)}</span><div class="grow${x.done?' done-text':''}">${esc(x.t)}</div>${x.id?`<button type="button" class="icon-btn" data-act="ydDel" data-y="${y}" data-m="${m}" data-id="${x.id}">✕</button>`:''}</li>`).join('')}</ul>`:'<div class="small muted">Әзірге жоқ</div>'}
+  <div class="row mt-s no-print" style="flex-wrap:nowrap"><input type="date" id="ydDate" value="${dstr(y,m,1)}" min="${dstr(y,m,1)}" max="${dstr(y,m,daysIn(y,m))}" style="width:150px"><input type="text" id="ydText" placeholder="Маңызды күн (Enter)" data-enter="ydAdd" data-y="${y}" data-m="${m}"></div>
+  <div class="row mt-s"><button type="button" class="btn xs" data-act="ydAddBtn" data-y="${y}" data-m="${m}">+ Маңызды күн</button><button type="button" class="btn xs" data-act="addDeadline" data-date="${dstr(y,m,1)}">+ Дедлайн</button></div></div></div>
+ <div class="row mt"><button type="button" class="btn primary sm" data-act="openMonthly" data-y="${y}" data-m="${m}">Айлық күнтізбені ашу</button></div>`}
+A.openMonth=el=>{const y=U.year,m=+el.dataset.m;openModal({title:`${MONTHS[m]} ${y}`,body:monthModalBody(y,m),noSave:true,wide:true});U.modalRefresh=()=>monthModalBody(y,m)};
+K.ydAdd=el=>{const y=+el.dataset.y,m=+el.dataset.m,dt=$('#ydDate').value,v=el.value.trim();if(!v||!isValidDate(dt)){toast('Күн мен атауын енгізіңіз');return}yset(y,m).dates.push({id:uid(),date:dt,t:v});U.refocus='#ydText';commit()};
+A.ydAddBtn=()=>K.ydAdd($('#ydText'));
+A.ydDel=el=>{const o=yset(+el.dataset.y,+el.dataset.m);o.dates=o.dates.filter(x=>x.id!==el.dataset.id);commit()};
+A.openMonthly=el=>{U.mY=+el.dataset.y;U.mM=+el.dataset.m;closeModal();go('monthly')};
+
+/* ================== МІНДЕТТІ ЖҰМЫСТАР ================== */
+R.mandatory=()=>{
+ const t=todayStr();const cats=['Барлығы',...MAND_CATS];
+ let L=S.tasks.filter(x=>x.mandatory&&!x.archived);
+ const catOf=x=>MAND_CATS.includes(x.cat)?x.cat:'Басқа';
+ if(U.mandCat!=='Барлығы')L=L.filter(x=>catOf(x)===U.mandCat);
+ const refDate=x=>isRep(x)?t:x.date;
+ if(U.mandStatus==='active')L=L.filter(x=>!isDone(x,refDate(x)));if(U.mandStatus==='done')L=L.filter(x=>isDone(x,refDate(x)));
+ const groups=MAND_CATS.map(c=>[c,L.filter(x=>catOf(x)===c)]).filter(g=>g[1].length);
+ const rep=S.tasks.filter(x=>x.mandatory&&isRep(x)&&!x.archived);
+ return head('Міндетті жұмыстар','міндетті істердің жеке тізімі',`<button class="btn primary sm" data-act="addTask" data-mand="1" data-cat="${U.mandCat==='Барлығы'?'Жұмыс':U.mandCat}" data-date="${t}">+ Міндетті жұмыс</button>`)+`
+ <div class="tabs">${cats.map(c=>`<button class="tab${U.mandCat===c?' active':''}" data-act="mandCat" data-c="${c}">${c}</button>`).join('')}</div>
+ <div class="row mb"><select data-ch="mandStatus" style="width:auto">${opts([['all','Барлығы'],['active','Орындалмаған'],['done','Орындалған']],U.mandStatus)}</select><span class="small muted">Қайталанатын тапсырмалар үшін белгі бүгінгі күнге қойылады.</span></div>
+ <div class="grid g2">
+  <div class="stack">${groups.length?groups.map(([c,G])=>`<div class="card"><h4 style="margin-top:0">${c} <span class="tiny muted">(${G.length})</span></h4><ul class="list">${G.sort((a,b)=>a.date.localeCompare(b.date)).map(x=>taskLine(x,refDate(x),{showDate:!isRep(x)})).join('')}</ul></div>`).join(''):'<div class="card"><div class="empty">Міндетті жұмыстар әзірге жоқ</div></div>'}</div>
+  <div class="stack">
+   <div class="card soft"><h4 style="margin-top:0">Қайталанатын тапсырмалар</h4>${rep.length?`<ul class="list">${rep.map(x=>`<li class="item"><div class="grow"><div class="title">${esc(x.title)}</div><div class="meta">${REPEATS[x.repeat]} · ${fmtShort(x.date)} бастап${x.repeat==='weekly'?' · '+WD[dow(x.date)]:''}</div></div><button class="icon-btn" data-act="editTask" data-id="${x.id}">✎</button></li>`).join('')}</ul>`:'<div class="small muted">Күнделікті, апталық немесе айлық қайталанатын тапсырма қосу үшін тапсырма формасында «Қайталану» өрісін таңдаңыз.</div>'}</div>
+   <div class="card"><h4 style="margin-top:0">Санаттар бойынша</h4>${MAND_CATS.map(c=>{const all=S.tasks.filter(x=>x.mandatory&&!x.archived&&catOf(x)===c);const d=all.filter(x=>isDone(x,refDate(x))).length;return all.length?`<div class="mt-s"><div class="row between small"><span>${c}</span><span class="muted">${d}/${all.length}</span></div>${progress(pct(d,all.length))}</div>`:''}).join('')||'<div class="small muted">Дерек жоқ</div>'}</div>
+  </div>
+ </div>`};
+A.mandCat=el=>{U.mandCat=el.dataset.c;render()};
+C.mandStatus=el=>{U.mandStatus=el.value;render()};
+
+/* ================== ШҰҒЫЛ ДЕДЛАЙНДАР ================== */
+U.dlY=T0.getUTCFullYear();U.dlM=T0.getUTCMonth();
+R.deadlines=()=>{
+ const L=activeDeadlines(),arch=S.deadlines.filter(d=>d.archived).sort((a,b)=>(b.archivedAt||'').localeCompare(a.archivedAt||''));
+ return head('Шұғыл дедлайндар','мерзімі бойынша автоматты сұрыпталған',`<button class="btn primary sm" data-act="addDeadline">+ Дедлайн</button>`)+`
+ <div class="legend mb"><span><i class="dot-over"></i>Мерзімі өтті</span><span><i class="dot-today"></i>Бүгін</span><span><i class="dot-soon"></i>1–3 күн</span><span><i class="dot-week"></i>4–7 күн</span><span><i class="dot-far"></i>7 күннен көп</span></div>
+ <div class="grid g3">
+  <div class="span2">${L.length?L.map(d=>{const st=dlStatus(d),ts=dueTs(d.date,d.time);return `<div class="dl ${st.cls}">${check(false,'dlDone',`data-id="${d.id}" title="Орындалды — мұрағатқа"`)}<div style="flex:1;min-width:0"><div style="font-weight:600;word-break:break-word">${esc(d.title)}</div><div class="small muted">${fmtDate(d.date,true)}${d.time?' · '+esc(d.time):''}${d.cat?' · '+esc(d.cat):''}</div>${d.note?`<div class="small">${esc(d.note)}</div>`:''}<div class="tiny muted">${st.label}</div></div><div class="cd" data-due="${ts}">${countdown(ts)}</div><div class="no-print"><button class="icon-btn" data-act="editDeadline" data-id="${d.id}">✎</button><button class="icon-btn" data-act="delDeadline" data-id="${d.id}">✕</button></div></div>`}).join(''):'<div class="card"><div class="empty">Белсенді дедлайн жоқ</div></div>'}
+   <div class="card mt"><div class="row between"><h4 style="margin:0">Мұрағат (${arch.length})</h4><button class="btn xs no-print" data-act="toggleArch">${U.showArchive?'Жасыру':'Көрсету'}</button></div>
+    ${U.showArchive?(arch.length?`<ul class="list">${arch.map(d=>`<li class="item"><div class="grow"><div class="done-text">${esc(d.title)}</div><div class="meta">Мерзімі: ${fmtShort(d.date)} · орындалды: ${fmtShort(d.archivedAt)}</div></div><button class="btn xs no-print" data-act="dlRestore" data-id="${d.id}">Қайтару</button><button class="icon-btn no-print" data-act="delDeadline" data-id="${d.id}">✕</button></li>`).join('')}</ul>`:'<div class="small muted mt-s">Мұрағат бос</div>'):''}</div>
+  </div>
+  <div class="card"><div class="row between mb" style="margin-bottom:8px"><h4 style="margin:0">Күнтізбе</h4></div>${monthNav(U.dlY,U.dlM,'dlCal').replace('min-width:170px','min-width:110px;font-size:17px')}
+   <div class="mt-s">${calGrid(U.dlY,U.dlM,(ds,d)=>{const x=S.deadlines.filter(k=>k.date===ds&&!k.archived);return {cls:x.length?'sel':'',attrs:`data-act="dayModal" data-date="${ds}" title="${esc(x.map(k=>k.title).join(', '))}"`,html:`${d}<div class="dots">${x.length?'<i class="dd"></i>':''}</div>`}})}</div>
+   <div class="small muted mt-s">Дедлайндар айлық жоспар мен жылдық жоспар карточкаларында да көрсетіледі.</div></div>
+ </div>`};
+function openDeadlineModal(d,preset={}){const isNew=!d;d=d||{title:'',date:preset.date||todayStr(),time:'23:59',cat:'Университет',note:''};
+ openModal({title:isNew?'Жаңа дедлайн':'Дедлайнды өзгерту',body:`${fIn('Атауы','title',d.title,'text','required')}<div class="fgrid">${fIn('Аяқталу күні','date',d.date,'date')}${fIn('Уақыты','time',d.time,'time')}</div>${fSel('Санат','cat',opts(TASK_CATS,d.cat))}${fTa('Ескертпе','note',d.note)}`,
+ onSave:v=>{if(!v.title||!isValidDate(v.date)){toast('Атауы мен күнін толтырыңыз');return false}const o={title:v.title,date:v.date,time:v.time||'23:59',cat:v.cat,note:v.note};if(isNew)S.deadlines.push({id:uid(),archived:false,...o});else Object.assign(d,o);toast('Дедлайн сақталды')}})}
+A.addDeadline=el=>openDeadlineModal(null,{date:el.dataset.date});
+A.editDeadline=el=>openDeadlineModal(S.deadlines.find(x=>x.id===el.dataset.id));
+A.delDeadline=el=>confirmBox('Дедлайнды өшіресіз бе?',()=>{S.deadlines=S.deadlines.filter(x=>x.id!==el.dataset.id)},'Өшіру');
+A.dlDone=el=>{const d=S.deadlines.find(x=>x.id===el.dataset.id);if(d){d.archived=true;d.archivedAt=todayStr();toast('Орындалды! Мұрағатқа ауыстырылды');commit()}};
+A.dlRestore=el=>{const d=S.deadlines.find(x=>x.id===el.dataset.id);if(d){d.archived=false;commit()}};
+A.toggleArch=()=>{U.showArchive=!U.showArchive;render()};
+A.dlCal=el=>{[U.dlY,U.dlM]=shiftMonth(U.dlY,U.dlM,+el.dataset.d);render()};
+
+/* ================== ДИПЛОМДЫҚ ЖҰМЫС ================== */
+const fmtDur=s=>{s=Math.max(0,Math.floor(s));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
+const fmtHM=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} сағ ${m} мин`:`${m} мин`};
+R.diploma=()=>{
+ const D=S.diploma,dp=dipPct(),t=todayStr();
+ const pages=D.sections.reduce((a,s)=>a+num(s.pages),0);
+ const totalTime=Object.values(D.timeLog).reduce((a,b)=>a+b,0)+(D.timer.running?Math.floor((Date.now()-D.timer.start)/1000):0);
+ const last=[...Array(14)].map((_,i)=>addDays(t,i-13));
+ const secs=D.sections.map((s,i)=>{const open=U.dipOpen[i];const tdn=s.tasks.filter(x=>x.done).length;const late=s.deadline&&s.deadline<t&&num(s.pct)<100;
+  return `<div class="dip-sec"><div class="ds-h" data-act="dipOpen" data-i="${i}"><span class="ds-num">${i+1}</span><div><div style="font-weight:600">${DIP_SECTIONS[i]}</div><div class="tiny muted">${s.deadline?`<span class="${late?'neg':''}">дедлайн: ${fmtShort(s.deadline)}${late?' (өтіп кетті)':''}</span> · `:''}${num(s.pages)} бет${s.tasks.length?` · тапсырма ${tdn}/${s.tasks.length}`:''}</div></div><div class="ds-prog">${progress(num(s.pct))}</div><span class="num" style="font-size:20px;text-align:right">${num(s.pct)}%</span><span class="muted">${open?'▴':'▾'}</span></div>
+  ${open?`<div class="ds-b"><div class="grid g3 mt-s">
+   <label class="f"><span>Дедлайн</span><input type="date" value="${esc(s.deadline)}" data-ch="dipField" data-i="${i}" data-f="deadline"></label>
+   <label class="f"><span>Орындалу пайызы: <b>${num(s.pct)}%</b></span><input type="range" min="0" max="100" step="5" value="${num(s.pct)}" data-ch="dipField" data-i="${i}" data-f="pct" style="width:100%"></label>
+   <label class="f"><span>Жазылған бет саны</span><input type="number" min="0" value="${num(s.pages)}" data-ch="dipField" data-i="${i}" data-f="pages"></label></div>
+   <h4 style="margin-top:4px">Тапсырмалар</h4><ul class="list">${s.tasks.map(x=>`<li class="item">${check(x.done,'dipTask',`data-i="${i}" data-id="${x.id}"`)}<div class="grow${x.done?' done-text':''}">${esc(x.t)}</div><button class="icon-btn no-print" data-act="dipTaskDel" data-i="${i}" data-id="${x.id}">✕</button></li>`).join('')}</ul>
+   <input type="text" class="line-input no-print" placeholder="+ тапсырма қосу (Enter)" data-enter="dipTaskAdd" data-i="${i}" id="dt-${i}">
+   ${s.tasks.length?`<button class="btn xs mt-s no-print" data-act="dipAutoPct" data-i="${i}">Пайызды тапсырмалар бойынша есептеу</button>`:''}
+   <label class="f mt"><span>Ескертпелер</span><textarea data-in="dipNote" data-i="${i}">${esc(s.notes)}</textarea></label></div>`:''}</div>`}).join('');
+ const lit=D.lit;
+ return head('Дипломдық жұмыс','жеке басқару панелі',`<button class="btn sm" data-act="dipExpand" data-v="1">Барлығын ашу</button><button class="btn sm" data-act="dipExpand" data-v="0">Жабу</button>`)+`
+ <div class="card soft mb"><div class="hand">Тақырып</div><div style="font-family:var(--f-title);font-size:23px;font-weight:600;line-height:1.25">${DIP_TOPIC}</div></div>
+ <div class="grid g3 mb">
+  <div class="card" style="display:flex;gap:18px;align-items:center">${ring(dp,110)}<div><div class="hand">жалпы орындалу</div><div class="small muted">${D.sections.filter(s=>num(s.pct)>=100).length} / ${D.sections.length} бөлім аяқталды</div><div class="small muted">Жазылған бет: <b>${pages}</b></div></div></div>
+  <div class="card"><div class="hand">Диплом таймері</div><div class="timer" data-diptimer="cur">${D.timer.running?fmtDur((Date.now()-D.timer.start)/1000):'00:00:00'}</div>
+   <div class="row mt-s no-print"><button class="btn ${D.timer.running?'':'primary'} sm" data-act="dipTimer">${D.timer.running?'■ Тоқтату':'▶ Бастау'}</button><button class="btn sm ghost" data-act="dipManual">+ Уақытты қолмен қосу</button></div>
+   <div class="small muted mt-s">Бүгін: <b data-diptimer="today">${fmtHM(dipTimeOn(t))}</b> · Барлығы: <b>${fmtHM(totalTime)}</b></div></div>
+  <div class="card"><div class="hand">Соңғы 14 күн (минут)</div>${barChart(last.map(d=>Math.round(dipTimeOn(d)/60)),last.map(d=>String(+d.slice(8))),{h:130,fmt:v=>v+' мин'})}</div>
+ </div>
+ <div class="mb">${secs}</div>
+ <div class="card"><div class="row between"><h3>Ғылыми әдебиеттер</h3><button class="btn primary sm no-print" data-act="litAdd">+ Әдебиет</button></div>
+  <div class="small muted mb" style="margin-bottom:8px">Барлығы: ${lit.length} · оқылды: ${lit.filter(x=>x.status==='done').length}</div>
+  ${lit.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>№</th><th>Автор</th><th>Мақала атауы</th><th>Жылы</th><th>Сілтеме</th><th>Негізгі идеясы</th><th>Дәйексөздер</th><th>Мәртебе</th><th class="no-print"></th></tr></thead><tbody>
+  ${lit.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.author)}</td><td><b>${esc(x.title)}</b></td><td>${esc(x.year)}</td><td>${safeUrl(x.url)?`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">ашу</a>`:esc(x.url)}</td><td>${esc(x.idea)}</td><td><i>${esc(x.quotes)}</i></td><td><select data-ch="litStatus" data-id="${x.id}" style="width:auto;padding:3px 6px">${objOpts(LIT_STATUS,x.status)}</select></td><td class="no-print" style="white-space:nowrap"><button class="icon-btn" data-act="litEdit" data-id="${x.id}">✎</button><button class="icon-btn" data-act="litDel" data-id="${x.id}">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Әдебиеттер тізімі бос</div>'}
+ </div>`};
+A.dipOpen=el=>{const i=+el.dataset.i;U.dipOpen[i]=!U.dipOpen[i];render()};
+A.dipExpand=el=>{DIP_SECTIONS.forEach((_,i)=>U.dipOpen[i]=el.dataset.v==='1');render()};
+C.dipField=el=>{const s=S.diploma.sections[+el.dataset.i],f=el.dataset.f;s[f]=f==='deadline'?el.value:clamp(num(el.value),0,f==='pct'?100:99999);commit()};
+I.dipNote=el=>{S.diploma.sections[+el.dataset.i].notes=el.value;liveSave()};
+K.dipTaskAdd=el=>{const v=el.value.trim();if(!v)return;S.diploma.sections[+el.dataset.i].tasks.push({id:uid(),t:v,done:false});U.refocus='#'+el.id;commit()};
+A.dipTask=el=>{const x=S.diploma.sections[+el.dataset.i].tasks.find(k=>k.id===el.dataset.id);if(x){x.done=!x.done;commit()}};
+A.dipTaskDel=el=>{const s=S.diploma.sections[+el.dataset.i];s.tasks=s.tasks.filter(k=>k.id!==el.dataset.id);commit()};
+A.dipAutoPct=el=>{const s=S.diploma.sections[+el.dataset.i];s.pct=pct(s.tasks.filter(x=>x.done).length,s.tasks.length);commit()};
+A.dipTimer=()=>{const T=S.diploma.timer;if(T.running){const startDay=ymd(kz(new Date(T.start)));const sec=Math.floor((Date.now()-T.start)/1000);S.diploma.timeLog[startDay]=(S.diploma.timeLog[startDay]||0)+sec;T.running=false;T.start=0;toast('Жұмыс уақыты сақталды: '+fmtHM(sec))}else{T.running=true;T.start=Date.now()}commit()};
+A.dipManual=()=>promptBox('Уақытты қолмен қосу','Бүгін дипломға жұмсалған минут','','number',v=>{const m=num(v);if(m<=0)return;const t=todayStr();S.diploma.timeLog[t]=(S.diploma.timeLog[t]||0)+Math.round(m*60)});
+function litModal(x){const isNew=!x;x=x||{author:'',title:'',year:'',url:'',idea:'',quotes:'',status:'want'};
+ openModal({title:isNew?'Жаңа әдебиет':'Әдебиетті өзгерту',wide:true,body:`<div class="fgrid">${fIn('Автор','author',x.author)}${fIn('Мақала / кітап атауы','title',x.title,'text','required')}${fIn('Жылы','year',x.year,'text','inputmode="numeric" maxlength="4"')}${fIn('Сілтемесі','url',x.url)}${fSel('Оқылу мәртебесі','status',objOpts(LIT_STATUS,x.status))}</div>${fTa('Негізгі идеясы','idea',x.idea)}${fTa('Дәйексөздер','quotes',x.quotes)}`,
+ onSave:d=>{if(!d.title){toast('Атауын жазыңыз');return false}if(isNew)S.diploma.lit.push({id:uid(),...d});else Object.assign(x,d)}})}
+A.litAdd=()=>litModal();A.litEdit=el=>litModal(S.diploma.lit.find(x=>x.id===el.dataset.id));
+A.litDel=el=>confirmBox('Әдебиетті тізімнен өшіресіз бе?',()=>{S.diploma.lit=S.diploma.lit.filter(x=>x.id!==el.dataset.id)},'Өшіру');
+C.litStatus=el=>{const x=S.diploma.lit.find(k=>k.id===el.dataset.id);if(x){x.status=el.value;commit()}};
+
+/* ================== КІТАП ОҚУ ================== */
+const BOOK_ST={reading:'Оқып жатырмын',done:'Оқып бітірдім',want:'Оқығым келеді'};
+R.books=()=>{
+ const t=todayStr(),y=kz().getUTCFullYear();
+ const finished=S.books.filter(b=>b.status==='done'&&(b.end||'').slice(0,4)===String(y)).length,goal=S.settings.bookYearGoal;
+ const pagesYear=S.books.reduce((a,b)=>a+Object.entries(b.log||{}).filter(([d])=>d.slice(0,4)===String(y)).reduce((s,[,v])=>s+v,0),0);
+ const today=pagesOn(t);const L=S.books.filter(b=>b.status===U.bookTab);
+ const last=[...Array(14)].map((_,i)=>addDays(t,i-13));
+ return head('Кітап оқу','оқу күнделігі',`<button class="btn primary sm" data-act="bookAdd">+ Кітап қосу</button>`)+`
+ <div class="grid g4 mb">
+  <div class="card" style="display:flex;gap:14px;align-items:center">${ring(pct(finished,goal),84,finished+'/'+goal)}<div><div class="hand">${y} жылғы мақсат</div><div class="small muted">кітап оқып бітірдім</div><button class="btn xs mt-s no-print" data-act="bookGoal">Мақсатты өзгерту</button></div></div>
+  <div class="card"><div class="lbl small muted">Бүгін оқылды</div><div class="big-num">${today} бет</div><div class="mt-s">${progress(pct(today,S.settings.readGoal))}</div><div class="tiny muted mt-s">күндік мақсат: ${S.settings.readGoal} бет</div></div>
+  <div class="card"><div class="lbl small muted">${y} жылы оқылған беттер</div><div class="big-num">${pagesYear}</div><div class="tiny muted mt-s">Оқып жатқан кітаптар: ${S.books.filter(b=>b.status==='reading').length}</div></div>
+  <div class="card"><div class="lbl small muted">Соңғы 14 күн (бет)</div>${barChart(last.map(pagesOn),last.map(d=>String(+d.slice(8))),{h:100,goal:S.settings.readGoal})}</div>
+ </div>
+ <div class="tabs">${Object.entries(BOOK_ST).map(([k,v])=>`<button class="tab${U.bookTab===k?' active':''}" data-act="bookTab" data-t="${k}">${v} (${S.books.filter(b=>b.status===k).length})</button>`).join('')}</div>
+ <div class="grid g2">${L.length?L.map(b=>{const p=pct(num(b.read),num(b.total));const todayB=(b.log||{})[t]||0;const cv=safeUrl(b.cover);
+  return `<div class="card"><div class="book"><div class="cover${cv?' has-img':''}">${cv?`<img src="${esc(cv)}" alt="">`:esc(b.title)}</div><div style="flex:1;min-width:0">
+   <div style="font-family:var(--f-title);font-size:23px;font-weight:600;line-height:1.1">${esc(b.title)}</div><div class="hand" style="font-size:19px">${esc(b.author)}</div>
+   <div class="row between small mt-s"><span>${num(b.read)} / ${num(b.total)} бет</span><b>${p}%</b></div>${progress(p)}
+   <div class="tiny muted mt-s">${b.start?'Басталды: '+fmtShort(b.start):''}${b.end?' · Аяқталды: '+fmtShort(b.end):''}${b.dailyGoal?' · күніне '+num(b.dailyGoal)+' бет':''}</div>
+   <div class="mt-s">${stars(num(b.rating),'bookRate',b.id)}</div></div></div>
+   ${b.status==='reading'?`<div class="row mt-s no-print" style="flex-wrap:nowrap"><input type="number" min="1" placeholder="Бүгін неше бет?" id="bp-${b.id}" data-enter="bookLog" data-id="${b.id}" style="max-width:170px"><button class="btn sm primary" data-act="bookLogBtn" data-id="${b.id}">+ бет</button><span class="small muted">бүгін: ${todayB}${b.dailyGoal?' / '+num(b.dailyGoal):''}</span></div>`:''}
+   ${b.quotes?`<div class="mt-s small"><b>Ұнаған дәйексөздер:</b><div style="white-space:pre-wrap;font-style:italic">${esc(b.quotes)}</div></div>`:''}
+   ${b.thoughts?`<div class="mt-s small"><b>Алған ойларым:</b><div style="white-space:pre-wrap">${esc(b.thoughts)}</div></div>`:''}
+   <div class="row mt-s no-print"><select data-ch="bookStatus" data-id="${b.id}" style="width:auto;padding:4px 8px;font-size:13px">${objOpts(BOOK_ST,b.status)}</select><button class="btn xs" data-act="bookEdit" data-id="${b.id}">Өзгерту</button><button class="btn xs danger" data-act="bookDel" data-id="${b.id}">Өшіру</button></div></div>`}).join(''):'<div class="card span2"><div class="empty">Бұл бөлімде кітап жоқ</div></div>'}</div>`};
+A.bookTab=el=>{U.bookTab=el.dataset.t;render()};
+A.bookGoal=()=>promptBox('Жылдық оқу мақсаты','Жылына неше кітап оқимын?',S.settings.bookYearGoal,'number',v=>{S.settings.bookYearGoal=Math.max(1,Math.round(num(v)))});
+function bookModal(b){const isNew=!b;b=b||{title:'',author:'',cover:'',total:'',read:0,dailyGoal:S.settings.readGoal,start:'',end:'',status:U.bookTab,rating:0,quotes:'',thoughts:''};
+ openModal({title:isNew?'Жаңа кітап':'Кітапты өзгерту',wide:true,body:`<div class="fgrid">${fIn('Кітап атауы','title',b.title,'text','required')}${fIn('Авторы','author',b.author)}
+  ${fIn('Жалпы бет саны','total',b.total,'number','min="1"')}${fIn('Оқылған бет саны','read',b.read,'number','min="0"')}
+  ${fIn('Күндік оқу мақсаты (бет)','dailyGoal',b.dailyGoal,'number','min="0"')}${fSel('Мәртебесі','status',objOpts(BOOK_ST,b.status))}
+  ${fIn('Басталған күн','start',b.start,'date')}${fIn('Аяқталған күн','end',b.end,'date')}
+  ${fSel('Бағалау','rating',opts([[0,'—'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],b.rating))}
+  <label class="f"><span>Мұқаба: сурет файлы</span><input type="file" accept="image/*" data-ch="coverFile"></label>
+  <div class="full">${fIn('немесе мұқаба сілтемесі (URL)','cover',b.cover&&b.cover.startsWith('data:')?'':b.cover)}<input type="hidden" name="coverData" id="coverData" value="${b.cover&&b.cover.startsWith('data:')?'keep':''}"><div id="coverPrev" class="tiny muted">${b.cover&&b.cover.startsWith('data:')?'Жүктелген мұқаба сақтаулы':''}</div></div></div>
+  ${fTa('Ұнаған дәйексөздер','quotes',b.quotes)}${fTa('Кітаптан алған ойлар','thoughts',b.thoughts)}`,
+ onSave:d=>{if(!d.title){toast('Кітап атауын жазыңыз');return false}
+  let cover=d.cover;if(d.coverData==='keep')cover=b.cover;else if(d.coverData)cover=d.coverData;
+  const total=Math.max(0,Math.round(num(d.total))),read=Math.max(0,Math.round(num(d.read)));
+  const o={title:d.title,author:d.author,cover,total,read:total?Math.min(read,total):read,dailyGoal:num(d.dailyGoal),start:d.start,end:d.end,status:d.status,rating:num(d.rating),quotes:d.quotes,thoughts:d.thoughts};
+  if(o.status==='done'&&!o.end)o.end=todayStr();if(o.status==='reading'&&!o.start)o.start=todayStr();
+  if(isNew)S.books.push({id:uid(),log:{},...o});else Object.assign(b,o);U.bookTab=o.status}})}
+C.coverFile=el=>readImage(el.files[0],360,url=>{const h=$('#coverData');if(h){h.value=url;$('#coverPrev').innerHTML=`<img src="${url}" style="height:80px;border-radius:8px;margin-top:6px">`}});
+A.bookAdd=()=>bookModal();A.bookEdit=el=>bookModal(S.books.find(b=>b.id===el.dataset.id));
+A.bookDel=el=>confirmBox('Кітапты өшіресіз бе? Оқу тарихы да өшеді.',()=>{S.books=S.books.filter(b=>b.id!==el.dataset.id)},'Өшіру');
+A.bookRate=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(b){const v=+el.dataset.v;b.rating=b.rating===v?0:v;commit()}};
+C.bookStatus=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(!b)return;b.status=el.value;if(b.status==='done'){b.end=b.end||todayStr();if(b.total)b.read=b.total}if(b.status==='reading'&&!b.start)b.start=todayStr();commit()};
+K.bookLog=el=>{const n=Math.round(num(el.value));if(n<=0)return;const b=S.books.find(x=>x.id===el.dataset.id);if(!b)return;const t=todayStr();
+ const add=b.total?Math.min(n,Math.max(0,b.total-b.read)):n;b.read=num(b.read)+add;b.log=b.log||{};b.log[t]=(b.log[t]||0)+add;
+ if(b.total&&b.read>=b.total){b.status='done';b.end=t;toast('Құттықтаймын! Кітап оқылып бітті 🎉')}else toast(`+${add} бет тіркелді`);commit()};
+A.bookLogBtn=el=>K.bookLog($('#bp-'+el.dataset.id));
+
+/* ================== СУ ІШУ ================== */
+function glassSvg(r,i){const y=4+52*(1-clamp(r,0,1));return `<svg class="glass" viewBox="0 0 44 60"><defs><clipPath id="gc${i}"><path d="M6 4 L38 4 L34 56 L10 56 Z"/></clipPath></defs><rect x="0" y="${y}" width="44" height="60" fill="#BFD6E4" clip-path="url(#gc${i})"/>${r>0&&r<1?`<path d="M6 ${y} q8 -3 16 0 t16 0" fill="none" stroke="#9FC1D6" stroke-width="1.2" clip-path="url(#gc${i})"/>`:''}<path d="M6 4 L38 4 L34 56 L10 56 Z" fill="none" stroke="var(--brown)" stroke-width="1.5" stroke-linejoin="round"/></svg>`}
+R.water=()=>{
+ const t=todayStr(),w=waterSum(t),g=S.settings.waterGoal,L=S.water[t]||[];
+ const n=Math.max(1,Math.ceil(g/250));let gl='';for(let i=0;i<n;i++)gl+=glassSvg((w-i*250)/250,i);
+ const now=kz();let days,labels;
+ if(U.waterRange==='week'){days=[...Array(7)].map((_,i)=>addDays(t,i-6));labels=days.map(d=>WDS[dow(d)])}else{const y=now.getUTCFullYear(),m=now.getUTCMonth();days=[...Array(daysIn(y,m))].map((_,i)=>dstr(y,m,i+1));labels=days.map(d=>String(+d.slice(8)))}
+ const vals=days.map(waterSum),past=days.filter(d=>d<=t),pv=past.map(waterSum);
+ const avg=past.length?Math.round(pv.reduce((a,b)=>a+b,0)/past.length):0,hit=pv.filter(v=>v>=g).length;
+ return head('Су ішу','күнделікті су балансы')+`
+ <div class="grid g3 mb">
+  <div class="card span2"><div class="row between"><div><div class="water-big" style="text-align:left">${w} <span style="font-size:24px">мл</span></div><div class="muted">мақсат: ${g} мл · ${pct(w,g)}% орындалды</div></div>${ring(pct(w,g),96)}</div>
+   <div class="glasses mt">${gl}</div><div class="tiny muted mt-s" style="text-align:center">Әр стақан — 250 мл</div>
+   <div class="row mt no-print" style="justify-content:center"><button class="btn primary" data-act="water" data-v="100">+100 мл</button><button class="btn primary" data-act="water" data-v="250">+250 мл</button><button class="btn primary" data-act="water" data-v="500">+500 мл</button></div>
+   <div class="row mt-s no-print" style="justify-content:center;flex-wrap:nowrap"><input type="number" min="1" max="5000" placeholder="Өз мөлшерім (мл)" id="wCustom" data-enter="waterCustom" style="max-width:190px"><button class="btn" data-act="waterCustomBtn">Қосу</button><button class="btn ghost" data-act="waterUndo" ${L.length?'':'disabled'}>↶ Соңғысын жою</button></div></div>
+  <div class="card"><h4 style="margin-top:0">Күндік мақсат</h4><div class="row" style="flex-wrap:nowrap"><input type="number" min="250" step="50" value="${g}" data-ch="waterGoal"><span>мл</span></div>
+   <h4>Бүгінгі жазбалар</h4>${L.length?`<div class="row" style="gap:6px">${L.map(v=>`<span class="chip">${v} мл</span>`).join('')}</div>`:'<div class="small muted">Әзірге жазба жоқ</div>'}</div>
+ </div>
+ <div class="card"><div class="row between"><h3 style="margin:0">Статистика</h3><div class="tabs" style="margin:0"><button class="tab${U.waterRange==='week'?' active':''}" data-act="waterRange" data-v="week">Апталық</button><button class="tab${U.waterRange==='month'?' active':''}" data-act="waterRange" data-v="month">Айлық</button></div></div>
+  <div class="row small muted mt-s"><span>Орташа: <b>${avg} мл</b></span><span>Мақсатқа жеткен күндер: <b>${hit} / ${past.length}</b></span><span>Барлығы: <b>${(pv.reduce((a,b)=>a+b,0)/1000).toFixed(1).replace('.',',')} л</b></span></div>
+  <div class="mt-s">${barChart(vals,labels,{h:180,color:'#BFD6E4',goal:g,fmt:v=>v+' мл'})}</div><div class="tiny muted">Үзік сызық — күндік мақсат</div></div>`};
+function addWater(v){v=Math.round(num(v));if(v<=0||v>5000){toast('1–5000 мл аралығында енгізіңіз');return}const t=todayStr();(S.water[t]=S.water[t]||[]).push(v);const w=waterSum(t);if(w>=S.settings.waterGoal&&w-v<S.settings.waterGoal)toast('Керемет! Бүгінгі су мақсаты орындалды 💧');commit()}
+A.water=el=>addWater(el.dataset.v);
+K.waterCustom=el=>{addWater(el.value)};A.waterCustomBtn=()=>addWater($('#wCustom').value);
+A.waterUndo=()=>{const L=S.water[todayStr()];if(L&&L.length){L.pop();commit()}};
+C.waterGoal=el=>{const v=Math.round(num(el.value));if(v>=250){S.settings.waterGoal=v;commit()}else toast('Мақсат кемінде 250 мл болуы керек')};
+A.waterRange=el=>{U.waterRange=el.dataset.v;render()};
+
+/* ================== ҚАРЖЫ ================== */
+R.finance=()=>{
+ const y=U.finY,m=U.finM,ym=ymKey(y,m),t=todayStr(),F=S.finance;
+ const inc=monthIncome(ym),exp=monthExpense(ym),bud=num(F.budgets[ym]);
+ const allBal=F.tx.reduce((a,x)=>a+(x.type==='income'?x.amount:-x.amount),0);
+ const ws=weekStart(t);const dayE=expensesBetween(t,t),weekE=expensesBetween(ws,addDays(ws,6));
+ const byCat=EXP_CATS.map((c,i)=>({label:c,value:monthTx(ym).filter(x=>x.type==='expense'&&x.cat===c).reduce((a,x)=>a+x.amount,0),color:''})).filter(d=>d.value>0).sort((a,b)=>b.value-a.value).map((d,i)=>({...d,color:PASTELS[i%PASTELS.length]}));
+ let L=monthTx(ym).sort((a,b)=>b.date.localeCompare(a.date));if(U.finTx!=='all')L=L.filter(x=>x.type===U.finTx);
+ const sec=(title,body,btn)=>`<div class="card"><div class="row between"><h4 style="margin:0">${title}</h4>${btn||''}</div>${body}</div>`;
+ const listOrEmpty=(arr,fn)=>arr.length?`<ul class="list">${arr.map(fn).join('')}</ul>`:'<div class="small muted mt-s">Әзірге жоқ</div>';
+ const savingItem=(kind)=>x=>{const p=pct(num(x.current),num(x.target));return `<li class="item" style="display:block"><div class="row between"><b>${esc(x.title)}</b><span class="acts no-print"><button class="btn xs" data-act="finAddTo" data-k="${kind}" data-id="${x.id}">+ сома</button><button class="icon-btn" data-act="finItemEdit" data-k="${kind}" data-id="${x.id}">✎</button><button class="icon-btn" data-act="finItemDel" data-k="${kind}" data-id="${x.id}">✕</button></span></div><div class="row between small"><span>${money(num(x.current))} / ${money(num(x.target))}${x.deadline?' · '+fmtShort(x.deadline):''}</span><span>${p}%</span></div>${progress(p)}</li>`};
+ return head('Менің қаражатым','қаржы бөлімі',monthNav(y,m,'finShift')+`<button class="btn sm" data-act="txAdd" data-t="income">+ Кіріс</button><button class="btn primary sm" data-act="txAdd" data-t="expense">+ Шығын</button>`)+`
+ ${bud&&exp>bud?`<div class="warn">⚠ Назар аударыңыз: ${MONTHS[m]} айындағы шығындар бюджеттен <b>${money(exp-bud)}</b> асып кетті.</div>`:bud&&exp>=bud*.9?`<div class="info mb">Бюджеттің ${pct(exp,bud)}% жұмсалды — абай болыңыз.</div>`:''}
+ <div class="grid g4 mb fin-sum">
+  <div class="card"><div class="small muted">Кірістер (${MONTHS[m]})</div><div class="big-num pos">${money(inc)}</div></div>
+  <div class="card"><div class="small muted">Шығындар (${MONTHS[m]})</div><div class="big-num neg">${money(exp)}</div></div>
+  <div class="card"><div class="small muted">Айлық қалдық</div><div class="big-num ${inc-exp<0?'neg':''}">${money(inc-exp)}</div></div>
+  <div class="card"><div class="small muted">Жалпы қалдық</div><div class="big-num ${allBal<0?'neg':''}">${money(allBal)}</div><div class="tiny muted">барлық уақыттағы кіріс − шығын</div></div>
+ </div>
+ <div class="grid g3 mb">
+  <div class="card"><h4 style="margin-top:0">Шығындар</h4><div class="item"><span class="grow">Бүгін</span><b class="num" style="font-size:20px">${money(dayE)}</b></div><div class="item"><span class="grow">Осы апта</span><b class="num" style="font-size:20px">${money(weekE)}</b></div><div class="item"><span class="grow">${MONTHS[m]}</span><b class="num" style="font-size:20px">${money(exp)}</b></div>
+   <h4>Айлық бюджет</h4><div class="row" style="flex-wrap:nowrap"><input type="number" min="0" placeholder="Бюджет сомасы" value="${bud||''}" data-ch="budget" data-ym="${ym}"><span>₸</span></div>
+   ${bud?`<div class="mt-s">${progress(pct(exp,bud))}<div class="row between tiny muted"><span>${pct(exp,bud)}% жұмсалды</span><span>Қалғаны: ${money(bud-exp)}</span></div></div>`:''}</div>
+  <div class="card"><h4 style="margin-top:0">Санаттар бойынша шығын</h4><div style="display:flex;justify-content:center">${pieChart(byCat,200)}</div>
+   <div class="mt-s">${byCat.map(d=>`<div class="row between small"><span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${d.color};margin-right:6px"></i>${d.label}</span><span>${money(d.value)} · ${pct(d.value,exp)}%</span></div>`).join('')}</div></div>
+  <div class="card"><div class="row between"><h4 style="margin:0">Операциялар</h4><select data-ch="finTx" style="width:auto;padding:4px 8px;font-size:13px">${opts([['all','Барлығы'],['income','Кірістер'],['expense','Шығындар']],U.finTx)}</select></div>
+   <div style="max-height:360px;overflow-y:auto">${listOrEmpty(L,x=>`<li class="item"><div class="grow"><div class="title">${esc(x.desc||x.cat)}</div><div class="meta">${fmtShort(x.date)} · ${esc(x.cat)}</div></div><b class="${x.type==='income'?'pos':'neg'}" style="white-space:nowrap">${x.type==='income'?'+':'−'}${money(x.amount)}</b><div class="acts no-print"><button class="icon-btn" data-act="txEdit" data-id="${x.id}">✎</button><button class="icon-btn" data-act="txDel" data-id="${x.id}">✕</button></div></li>`)}</div>
+   <button class="btn xs mt-s no-print" data-act="csv">CSV жүктеу</button></div>
+ </div>
+ <div class="grid g3">
+  ${sec('Міндетті төлемдер',listOrEmpty(F.mandatory,x=>{const paid=x.paid&&x.paid[ym];return `<li class="item">${check(!!paid,'payToggle',`data-id="${x.id}" data-ym="${ym}"`)}<div class="grow"><div class="title${paid?' done-text':''}">${esc(x.title)}</div><div class="meta">ай сайын ${x.day||1}-күні · ${esc(x.cat)}</div></div><b>${money(num(x.amount))}</b><div class="acts no-print"><button class="icon-btn" data-act="finItemEdit" data-k="mandatory" data-id="${x.id}">✎</button><button class="icon-btn" data-act="finItemDel" data-k="mandatory" data-id="${x.id}">✕</button></div></li>`})+(F.mandatory.length?`<div class="tiny muted mt-s">Белгі қойылғанда төлем ${MONTHS[m]} айының шығынына автоматты қосылады.</div>`:''),'<button class="btn xs no-print" data-act="finItemAdd" data-k="mandatory">+</button>')}
+  ${sec('Жинақтар',listOrEmpty(F.savings,savingItem('savings')),'<button class="btn xs no-print" data-act="finItemAdd" data-k="savings">+</button>')}
+  ${sec('Қаржылық мақсаттар',listOrEmpty(F.goals,savingItem('goals')),'<button class="btn xs no-print" data-act="finItemAdd" data-k="goals">+</button>')}
+  ${sec('Қарыздар',listOrEmpty(F.debts,x=>`<li class="item">${check(x.done,'debtToggle',`data-id="${x.id}"`)}<div class="grow"><div class="title${x.done?' done-text':''}">${esc(x.person)}</div><div class="meta">${x.dir==='owe'?'Мен қарыздармын':'Маған қарыз'}${x.due?' · '+fmtShort(x.due):''}${x.note?' · '+esc(x.note):''}</div></div><b class="${x.dir==='owe'?'neg':'pos'}">${money(num(x.amount))}</b><div class="acts no-print"><button class="icon-btn" data-act="finItemEdit" data-k="debts" data-id="${x.id}">✎</button><button class="icon-btn" data-act="finItemDel" data-k="debts" data-id="${x.id}">✕</button></div></li>`)+(F.debts.length?`<div class="tiny muted mt-s">Мен қарыздармын: ${money(F.debts.filter(x=>!x.done&&x.dir==='owe').reduce((a,x)=>a+num(x.amount),0))} · Маған қарыз: ${money(F.debts.filter(x=>!x.done&&x.dir==='owed').reduce((a,x)=>a+num(x.amount),0))}</div>`:''),'<button class="btn xs no-print" data-act="finItemAdd" data-k="debts">+</button>')}
+  ${sec('Сатып алғым келетін заттар',listOrEmpty(F.wishlist,x=>`<li class="item"><div class="grow"><div class="title${x.bought?' done-text':''}">${safeUrl(x.url)?`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</div><div class="meta">${money(num(x.price))}</div></div>${x.bought?'<span class="chip low">Сатып алынды</span>':`<button class="btn xs no-print" data-act="wishBuy" data-id="${x.id}">Сатып алдым</button>`}<div class="acts no-print"><button class="icon-btn" data-act="finItemEdit" data-k="wishlist" data-id="${x.id}">✎</button><button class="icon-btn" data-act="finItemDel" data-k="wishlist" data-id="${x.id}">✕</button></div></li>`),'<button class="btn xs no-print" data-act="finItemAdd" data-k="wishlist">+</button>')}
+ </div>`};
+A.finShift=el=>{[U.finY,U.finM]=shiftMonth(U.finY,U.finM,+el.dataset.d);render()};
+C.finTx=el=>{U.finTx=el.value;render()};
+C.budget=el=>{const v=num(el.value);if(v>0)S.finance.budgets[el.dataset.ym]=v;else delete S.finance.budgets[el.dataset.ym];commit()};
+function checkBudget(date){const ym=date.slice(0,7),b=num(S.finance.budgets[ym]);if(b&&monthExpense(ym)>b)setTimeout(()=>toast('⚠ Айлық бюджеттен асып кеттіңіз!'),150)}
+function txModal(x,type){const isNew=!x;const t=todayStr();const def=t.slice(0,7)===ymKey(U.finY,U.finM)?t:ymKey(U.finY,U.finM)+'-01';
+ x=x||{type,date:def,amount:'',cat:type==='income'?INC_CATS[0]:EXP_CATS[0],desc:''};
+ openModal({title:(isNew?'Жаңа ':'')+(x.type==='income'?'кіріс':'шығын'),body:`<div class="fgrid">${fIn('Сомасы (₸)','amount',x.amount,'number','min="0" step="any" required')}${fIn('Күні','date',x.date,'date')}${fSel('Санаты','cat',opts(x.type==='income'?INC_CATS:EXP_CATS,x.cat))}</div>${fIn('Сипаттама','desc',x.desc)}`,
+ onSave:d=>{const a=num(d.amount);if(a<=0){toast('Соманы енгізіңіз');return false}if(!isValidDate(d.date)){toast('Күнді таңдаңыз');return false}
+  const o={amount:a,date:d.date,cat:d.cat,desc:d.desc};if(isNew)S.finance.tx.push({id:uid(),type:x.type,...o});else Object.assign(x,o);if(x.type==='expense')checkBudget(d.date)}})}
+A.txAdd=el=>txModal(null,el.dataset.t);A.txEdit=el=>txModal(S.finance.tx.find(x=>x.id===el.dataset.id));
+A.txDel=el=>confirmBox('Операцияны өшіресіз бе?',()=>{const id=el.dataset.id;S.finance.tx=S.finance.tx.filter(x=>x.id!==id);S.finance.mandatory.forEach(p=>{for(const k in (p.paid||{}))if(p.paid[k]===id)delete p.paid[k]})},'Өшіру');
+const FIN_FORMS={
+ mandatory:{t:'Міндетті төлем',f:x=>`${fIn('Атауы','title',x.title,'text','required')}<div class="fgrid">${fIn('Сомасы (₸)','amount',x.amount,'number','min="0"')}${fIn('Айдың қай күні','day',x.day||1,'number','min="1" max="31"')}</div>${fSel('Шығын санаты','cat',opts(EXP_CATS,x.cat||'Басқа'))}`,req:'title'},
+ savings:{t:'Жинақ',f:x=>`${fIn('Атауы','title',x.title,'text','required')}<div class="fgrid">${fIn('Мақсат сомасы (₸)','target',x.target,'number','min="0"')}${fIn('Жиналған сома (₸)','current',x.current||0,'number','min="0"')}</div>${fIn('Мерзімі','deadline',x.deadline,'date')}`,req:'title'},
+ goals:{t:'Қаржылық мақсат',f:x=>FIN_FORMS.savings.f(x),req:'title'},
+ debts:{t:'Қарыз',f:x=>`${fIn('Кімге / кімнен','person',x.person,'text','required')}<div class="fgrid">${fIn('Сомасы (₸)','amount',x.amount,'number','min="0"')}${fSel('Түрі','dir',opts([['owe','Мен қарыздармын'],['owed','Маған қарыз']],x.dir||'owe'))}${fIn('Қайтару мерзімі','due',x.due,'date')}</div>${fIn('Ескертпе','note',x.note)}`,req:'person'},
+ wishlist:{t:'Сатып алғым келетін зат',f:x=>`${fIn('Атауы','title',x.title,'text','required')}${fIn('Бағасы (₸)','price',x.price,'number','min="0"')}${fIn('Сілтеме','url',x.url)}`,req:'title'}};
+function finItemModal(k,x){const isNew=!x;const F=FIN_FORMS[k];x=x||{};
+ openModal({title:(isNew?'Жаңа: ':'')+F.t,body:F.f(x),onSave:d=>{if(!d[F.req]){toast('Атауын толтырыңыз');return false}
+  ['amount','target','current','price','day'].forEach(n=>{if(n in d)d[n]=num(d[n])});if(isNew)S.finance[k].push({id:uid(),...(k==='mandatory'?{paid:{}}:{}),...(k==='debts'?{done:false}:{}),...(k==='wishlist'?{bought:false}:{}),...d});else Object.assign(x,d)}})}
+A.finItemAdd=el=>finItemModal(el.dataset.k);
+A.finItemEdit=el=>finItemModal(el.dataset.k,S.finance[el.dataset.k].find(x=>x.id===el.dataset.id));
+A.finItemDel=el=>confirmBox('Бұл жазбаны өшіресіз бе?',()=>{S.finance[el.dataset.k]=S.finance[el.dataset.k].filter(x=>x.id!==el.dataset.id)},'Өшіру');
+A.finAddTo=el=>{const x=S.finance[el.dataset.k].find(k=>k.id===el.dataset.id);if(!x)return;promptBox('Сома қосу: '+esc(x.title),'Қосылатын сома (₸)','','number',v=>{x.current=num(x.current)+num(v);if(num(x.target)&&x.current>=num(x.target))toast('Мақсатқа жеттіңіз! 🎉')})};
+A.payToggle=el=>{const p=S.finance.mandatory.find(x=>x.id===el.dataset.id),ym=el.dataset.ym;if(!p)return;p.paid=p.paid||{};
+ if(p.paid[ym]){const tid=p.paid[ym];S.finance.tx=S.finance.tx.filter(x=>x.id!==tid);delete p.paid[ym]}
+ else{const [y,m]=ym.split('-').map(Number);const day=clamp(Math.round(num(p.day))||1,1,daysIn(y,m-1));const id=uid();const date=ym+'-'+pad(day);S.finance.tx.push({id,type:'expense',date,amount:num(p.amount),cat:p.cat||'Басқа',desc:'Міндетті төлем: '+p.title});p.paid[ym]=id;checkBudget(date)}commit()};
+A.debtToggle=el=>{const x=S.finance.debts.find(k=>k.id===el.dataset.id);if(x){x.done=!x.done;commit()}};
+A.wishBuy=el=>{const x=S.finance.wishlist.find(k=>k.id===el.dataset.id);if(!x)return;openModal({title:'Сатып алдым: '+esc(x.title),body:`<p class="small muted">Шығындарға автоматты түрде қосылады.</p><div class="fgrid">${fIn('Сомасы (₸)','amount',x.price||'','number','min="0"')}${fIn('Күні','date',todayStr(),'date')}</div>${fSel('Санаты','cat',opts(EXP_CATS,'Басқа'))}`,
+ onSave:d=>{const a=num(d.amount);if(a<=0||!isValidDate(d.date)){toast('Сома мен күнді енгізіңіз');return false}S.finance.tx.push({id:uid(),type:'expense',date:d.date,amount:a,cat:d.cat,desc:x.title});x.bought=true;checkBudget(d.date)}})};
+A.csv=()=>{const rows=[['Күні','Түрі','Санаты','Сомасы (₸)','Сипаттама']].concat(S.finance.tx.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.type==='income'?'Кіріс':'Шығын',x.cat,x.amount,x.desc||'']));
+ const csv='﻿'+rows.map(r=>r.map(v=>{v=String(v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');download('menin-qarazhatym-'+todayStr()+'.csv',csv,'text/csv;charset=utf-8');toast('CSV файлы жүктелді')};
+
+/* ================== ЕТЕККІР ЦИКЛІ ================== */
+function cycleStats(){
+ const P=S.cycle.periods.filter(p=>isValidDate(p.start)).sort((a,b)=>a.start.localeCompare(b.start));
+ const cyc=[];for(let i=1;i<P.length;i++){const d=diffDays(P[i-1].start,P[i].start);if(d>=15&&d<=60)cyc.push(d)}
+ const lens=P.filter(p=>isValidDate(p.end)&&p.end>=p.start).map(p=>diffDays(p.start,p.end)+1);
+ const avgC=cyc.length?Math.round(cyc.reduce((a,b)=>a+b,0)/cyc.length):28,avgL=lens.length?Math.round(lens.reduce((a,b)=>a+b,0)/lens.length):5;
+ const last=P[P.length-1];const next=last?addDays(last.start,avgC):null;
+ const preds=[];if(last){let s=next;const t=todayStr();while(s<t&&diffDays(s,t)>avgC)s=addDays(s,avgC);for(let k=0;k<3;k++){preds.push(s);s=addDays(s,avgC)}}
+ return {P,cyc,avgC,avgL,last,next,preds,defC:!cyc.length,defL:!lens.length,day:last?diffDays(last.start,todayStr())+1:null}}
+function cycleClass(ds,cs){
+ for(const p of cs.P){const e=isValidDate(p.end)?p.end:(diffDays(p.start,todayStr())<cs.avgL?todayStr():p.start);if(ds>=p.start&&ds<=e)return 'period'}
+ for(const s of cs.preds){if(ds>=s&&ds<=addDays(s,cs.avgL-1)&&ds>=todayStr())return 'pred'}
+ return ''}
+R.cycle=()=>{
+ const cs=cycleStats(),t=todayStr(),logs=S.cycle.logs;
+ const logDates=Object.keys(logs).sort().reverse();
+ const hist=cs.P.slice().reverse();
+ return head('Етеккір циклі','жеке күнтізбе',`<button class="btn primary sm" data-act="cycAddPeriod">+ Етеккір жазу</button>`)+`
+ <div class="info mb">ℹ Болжамды күндер өткен циклдардың орташа мәніне негізделген шамамен есеп. Бұл <b>медициналық ақпарат емес</b> және оны <b>контрацепция әдісі ретінде қолдануға болмайды</b>. Денсаулыққа қатысты сұрақтар бойынша дәрігерге жүгініңіз.</div>
+ <div class="grid g3 mb">
+  <div class="card soft"><div class="small muted">Келесі етеккір (болжам)</div><div class="big-num" style="font-size:30px">${cs.next?fmtShort(cs.next):'—'}</div><div class="small muted">${cs.next?(()=>{const n=diffDays(t,cs.next);return n>0?n+' күннен кейін':n===0?'бүгін күтілуде':Math.abs(n)+' күн кешігуде'})():'Алдымен етеккір күнін енгізіңіз'}</div>${cs.day&&cs.day>0?`<div class="small mt-s">Циклдің <b>${cs.day}</b>-күні</div>`:''}</div>
+  <div class="card"><div class="small muted">Орташа цикл ұзақтығы</div><div class="big-num" style="font-size:30px">${cs.avgC} күн</div><div class="tiny muted">${cs.defC?'дерек жеткіліксіз — 28 күн деп алынды':cs.cyc.length+' цикл бойынша'}</div>
+   <div class="small muted mt-s">Орташа етеккір ұзақтығы</div><div class="big-num" style="font-size:26px">${cs.avgL} күн</div><div class="tiny muted">${cs.defL?'дерек жеткіліксіз — 5 күн деп алынды':''}</div></div>
+  <div class="card"><h4 style="margin-top:0">Құпиялылық</h4><p class="small">Деректер тек осы браузердің localStorage жадында сақталады және ешбір сыртқы серверге жіберілмейді. Бірақ <b>localStorage деректерді шифрламайды</b>: осы құрылғыға кіре алатын адам оларды көре алады.</p>
+   <label class="row small" style="cursor:pointer"><input type="checkbox" data-ch="hideCycleHome" ${S.settings.hideCycleHome?'checked':''}> Басты бетте көрсетпеу</label>
+   <button class="btn sm danger mt-s" data-act="cycWipe">Осы бөлімнің деректерін өшіру</button></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><div class="row between mb" style="margin-bottom:10px"><h4 style="margin:0">Күнтізбе</h4>${monthNav(U.cycY,U.cycM,'cycShift').replace('min-width:170px','min-width:130px;font-size:18px')}</div>
+   ${calGrid(U.cycY,U.cycM,(ds,d)=>({cls:cycleClass(ds,cs)+(logs[ds]?' logged':''),attrs:`data-act="cycDay" data-date="${ds}"`,html:String(d)}))}
+   <div class="legend mt-s"><span><i style="background:#F3C9CF"></i>Етеккір</span><span><i style="background:#FBE3D6;border:1px dashed var(--rose)"></i>Болжам</span><span><i style="background:var(--brown);border-radius:50%;width:6px;height:6px"></i>Жазба бар</span></div>
+   <div class="small muted mt-s">Күнді басып, белгілер мен көңіл күйді жазыңыз немесе етеккірдің басталған/аяқталған күнін белгілеңіз.</div></div>
+  <div class="card"><h4 style="margin-top:0">Цикл тарихы</h4>${hist.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Басталды</th><th>Аяқталды</th><th>Етеккір</th><th>Цикл</th><th></th></tr></thead><tbody>${hist.map(p=>{const i=cs.P.indexOf(p),nx=cs.P[i+1];return `<tr><td>${fmtShort(p.start)} ${p.start.slice(0,4)}</td><td>${p.end?fmtShort(p.end):'—'}</td><td>${p.end?diffDays(p.start,p.end)+1+' күн':'—'}</td><td>${nx?diffDays(p.start,nx.start)+' күн':'—'}</td><td class="no-print" style="white-space:nowrap"><button class="icon-btn" data-act="cycEdit" data-id="${p.id}">✎</button><button class="icon-btn" data-act="cycDel" data-id="${p.id}">✕</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Әзірге жазба жоқ</div>'}
+   <h4>Күнделік жазбалар</h4>${logDates.length?`<div style="max-height:280px;overflow-y:auto"><ul class="list">${logDates.map(d=>{const l=logs[d];return `<li class="item" style="cursor:pointer" data-act="cycDay" data-date="${d}"><div class="grow"><b>${fmtShort(d)}</b> <span class="meta">${[l.pain!==undefined&&l.pain!==''?'ауырсыну '+l.pain+'/10':'',l.mood?'көңіл күй '+(MOODS.find(m=>m.v==l.mood)||{}).e:'',l.energy?'энергия '+l.energy+'/5':'',(l.sym||[]).join(', ')].filter(Boolean).join(' · ')}</span>${l.note?`<div class="small">${esc(l.note)}</div>`:''}</div></li>`}).join('')}</ul></div>`:'<div class="small muted">Әзірге жоқ</div>'}</div>
+ </div>`};
+A.cycShift=el=>{[U.cycY,U.cycM]=shiftMonth(U.cycY,U.cycM,+el.dataset.d);render()};
+function periodModal(p,preset){const isNew=!p;p=p||{start:preset||todayStr(),end:''};
+ openModal({title:isNew?'Етеккір жазу':'Етеккірді өзгерту',body:`<div class="fgrid">${fIn('Басталған күні','start',p.start,'date')}${fIn('Аяқталған күні (міндетті емес)','end',p.end,'date')}</div>`,
+ onSave:d=>{if(!isValidDate(d.start)){toast('Басталған күнді енгізіңіз');return false}if(d.end&&d.end<d.start){toast('Аяқталу күні басталу күнінен кейін болуы керек');return false}
+  if(isNew)S.cycle.periods.push({id:uid(),start:d.start,end:d.end});else Object.assign(p,{start:d.start,end:d.end})}})}
+A.cycAddPeriod=()=>periodModal();A.cycEdit=el=>periodModal(S.cycle.periods.find(p=>p.id===el.dataset.id));
+A.cycDel=el=>confirmBox('Бұл жазбаны өшіресіз бе?',()=>{S.cycle.periods=S.cycle.periods.filter(p=>p.id!==el.dataset.id)},'Өшіру');
+A.cycDay=el=>{const d=el.dataset.date,l=S.cycle.logs[d]||{};
+ openModal({title:fmtDate(d,true),body:`<div class="row mb"><button type="button" class="btn sm" data-act="cycMark" data-t="start" data-date="${d}">Етеккір осы күні басталды</button><button type="button" class="btn sm" data-act="cycMark" data-t="end" data-date="${d}">Осы күні аяқталды</button></div>
+  <label class="f"><span>Ауырсыну деңгейі: <b id="painV">${l.pain??0}</b>/10</span><input type="range" name="pain" min="0" max="10" value="${l.pain??0}" oninput="document.getElementById('painV').textContent=this.value" style="width:100%"></label>
+  <div class="fgrid">${fSel('Көңіл күй','mood',opts([['','—'],...MOODS.map(m=>[m.v,m.e+' '+m.t])],l.mood||''))}${fSel('Энергия деңгейі','energy',opts([['','—'],[1,'1 — өте төмен'],[2,'2'],[3,'3 — орташа'],[4,'4'],[5,'5 — жоғары']],l.energy||''))}</div>
+  <div class="f small muted">Белгілер</div><div class="row" style="gap:6px 14px">${SYMPTOMS.map(s=>`<label class="small" style="cursor:pointer"><input type="checkbox" name="sym" value="${s}" data-multi ${(l.sym||[]).includes(s)?'checked':''}> ${s}</label>`).join('')}</div>
+  <div class="mt">${fTa('Жеке ескертпелер','note',l.note||'')}</div>`,
+  extraFoot:S.cycle.logs[d]?`<button type="button" class="btn danger" data-act="cycLogDel" data-date="${d}">Жазбаны өшіру</button>`:'',
+  onSave:v=>{const o={pain:num(v.pain),mood:v.mood?+v.mood:'',energy:v.energy?+v.energy:'',sym:v.sym||[],note:v.note};if(!o.pain&&!o.mood&&!o.energy&&!o.sym.length&&!o.note)delete S.cycle.logs[d];else S.cycle.logs[d]=o}})};
+A.cycLogDel=el=>{delete S.cycle.logs[el.dataset.date];closeModal();commit()};
+A.cycMark=el=>{const d=el.dataset.date;const P=S.cycle.periods;
+ if(el.dataset.t==='start'){if(P.some(p=>p.start===d)){toast('Бұл күн бұрын белгіленген');return}P.push({id:uid(),start:d,end:''});toast('Етеккірдің басталған күні белгіленді')}
+ else{const c=P.filter(p=>p.start<=d).sort((a,b)=>b.start.localeCompare(a.start))[0];if(!c){toast('Алдымен басталған күнді белгілеңіз');return}c.end=d;toast('Аяқталған күні белгіленді')}
+ closeModal();commit()};
+A.cycWipe=()=>confirmBox('Етеккір циклі бөлімінің барлық деректері біржола өшіріледі. Жалғастырасыз ба?',()=>{S.cycle={periods:[],logs:{}};toast('Цикл деректері өшірілді')},'Өшіру');
+C.hideCycleHome=el=>{S.settings.hideCycleHome=el.checked;commit()};
+
+/* ================== ӘДЕТТЕР ================== */
+function habitAuto(h,d){switch(h.auto){case 'water':return waterSum(d)>=S.settings.waterGoal;case 'read':return pagesOn(d)>0;case 'diploma':return dipTimeOn(d)>0;case 'expense':return S.finance.tx.some(x=>x.type==='expense'&&x.date===d)}return false}
+const habitOn=(h,d)=>!!S.habits.marks[h.id+'|'+d]||habitAuto(h,d);
+R.habits=()=>{
+ const y=U.habY,m=U.habM,n=daysIn(y,m),t=todayStr(),H=S.habits.list;
+ const days=[...Array(n)].map((_,i)=>dstr(y,m,i+1));const counted=days.filter(d=>d<=t);
+ const rows=H.map(h=>{const c=counted.filter(d=>habitOn(h,d)).length;return `<tr><th class="hn">${esc(h.name)}${h.auto?' <span class="tiny muted" title="Басқа бөлімдердің деректерінен автоматты белгіленеді">⟲</span>':''}</th>${days.map(d=>{const man=!!S.habits.marks[h.id+'|'+d],au=!man&&habitAuto(h,d);return `<td><button class="hcell${man?' on':''}${au?' auto':''}${d>t?' future':''}${d===t?' today':''}" data-act="habitToggle" data-id="${h.id}" data-date="${d}" title="${fmtShort(d)}${au?' — автоматты':''}"></button></td>`}).join('')}<td class="small" style="padding-left:8px;white-space:nowrap"><b>${pct(c,counted.length)}%</b></td><td class="no-print"><button class="icon-btn" data-act="habitDel" data-id="${h.id}">✕</button></td></tr>`}).join('');
+ const dayPcts=days.map(d=>H.length?pct(H.filter(h=>habitOn(h,d)).length,H.length):0);
+ return head('Әдеттер','айлық habit tracker',monthNav(y,m,'habShift'))+`
+ <div class="card mb"><div class="tbl-wrap"><table class="habit-tbl"><thead><tr><th class="hn">Әдет</th>${days.map(d=>`<th><div>${+d.slice(8)}</div><div class="tiny">${WDS[dow(d)]}</div></th>`).join('')}<th>%</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="${n+3}"><div class="empty">Әдет жоқ</div></td></tr>`}</tbody></table></div>
+  <div class="row mt no-print" style="flex-wrap:nowrap;max-width:460px"><input type="text" placeholder="Жаңа әдет (Enter)" id="habitNew" data-enter="habitAdd"><button class="btn primary" data-act="habitAddBtn">Қосу</button></div>
+  <div class="legend mt-s"><span><i style="background:var(--rose)"></i>Белгіленді</span><span><i style="background:var(--ok)"></i>Автоматты (су, кітап, диплом таймері, шығын)</span></div></div>
+ <div class="card"><h4 style="margin-top:0">Күндер бойынша орындалу</h4>${barChart(dayPcts,days.map(d=>String(+d.slice(8))),{h:140,color:'var(--ok)',fmt:v=>v+'%'})}</div>`};
+A.habShift=el=>{[U.habY,U.habM]=shiftMonth(U.habY,U.habM,+el.dataset.d);render()};
+A.habitToggle=el=>{if(el.dataset.date>todayStr()){toast('Болашақ күнді белгілеуге болмайды');return}const k=el.dataset.id+'|'+el.dataset.date;if(S.habits.marks[k])delete S.habits.marks[k];else S.habits.marks[k]=1;commit()};
+K.habitAdd=el=>{const v=el.value.trim();if(!v)return;S.habits.list.push({id:uid(),name:v});U.refocus='#habitNew';commit()};
+A.habitAddBtn=()=>K.habitAdd($('#habitNew'));
+A.habitDel=el=>confirmBox('Әдетті және оның белгілерін өшіресіз бе?',()=>{const id=el.dataset.id;S.habits.list=S.habits.list.filter(h=>h.id!==id);for(const k in S.habits.marks)if(k.startsWith(id+'|'))delete S.habits.marks[k]},'Өшіру');
+
+/* ================== ДЕНСАУЛЫҚ ================== */
+R.health=()=>{
+ const d=U.healthDate,h=S.health[d]||{},t=todayStr();
+ const days=[...Array(U.healthRange)].map((_,i)=>addDays(t,i-U.healthRange+1));const lab=days.map(x=>U.healthRange===7?WDS[dow(x)]:String(+x.slice(8)));
+ const g=f=>days.map(x=>{const v=(S.health[x]||{})[f];return v===undefined||v===null||v===''?null:+v});
+ const lvl=(f,label,lo,hi)=>fSel(label,'',opts([['','—'],...[1,2,3,4,5].map(i=>[i,i+(i===1?' — '+lo:i===5?' — '+hi:'')])],h[f]??'')).replace('<select','<select data-ch="healthF" data-f="'+f+'"');
+ const nIn=(f,label,step)=>`<label class="f"><span>${label}</span><input type="number" min="0" step="${step}" value="${h[f]??''}" data-ch="healthF" data-f="${f}"></label>`;
+ const sleepAvg=(()=>{const v=g('sleep').filter(x=>x!==null);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1).replace('.',','):'—'})();
+ return head('Денсаулық және көңіл күй','күнделікті бақылау',`<button class="btn sm" data-act="hShift" data-d="-1">‹</button><input type="date" value="${d}" data-ch="hPick" style="width:auto"><button class="btn sm" data-act="hShift" data-d="1">›</button>`)+`
+ <div class="grid g3 mb">
+  <div class="card span2"><h3>${fmtDate(d,true)}</h3>
+   <div class="small muted mb" style="margin-bottom:6px">Көңіл күй</div><div class="moods mb">${MOODS.map(m=>`<button class="mood-btn${h.mood===m.v?' on':''}" data-act="hMood" data-v="${m.v}">${m.e}<small>${m.t}</small></button>`).join('')}</div>
+   <div class="grid g3" style="gap:0 14px">${nIn('sleep','Ұйқы ұзақтығы (сағат)','0.5')}${lvl('sleepQ','Ұйқы сапасы','нашар','тамаша')}${lvl('energy','Энергия деңгейі','төмен','жоғары')}${lvl('stress','Стресс деңгейі','төмен','жоғары')}${nIn('activity','Дене белсенділігі (минут)','5')}${nIn('rest','Демалыс уақыты (минут)','5')}</div>
+   <label class="f"><span>Жеке ескертпелер</span><textarea data-in="healthNote">${esc(h.note||'')}</textarea></label></div>
+  <div class="card"><h4 style="margin-top:0">Қысқаша (${U.healthRange} күн)</h4>
+   <div class="item"><span class="grow">Орташа ұйқы</span><b>${sleepAvg} сағ</b></div>
+   <div class="item"><span class="grow">Белсенділік</span><b>${g('activity').reduce((a,b)=>a+(b||0),0)} мин</b></div>
+   <div class="item"><span class="grow">Демалыс</span><b>${g('rest').reduce((a,b)=>a+(b||0),0)} мин</b></div>
+   <div class="item"><span class="grow">Толтырылған күндер</span><b>${days.filter(x=>S.health[x]&&Object.values(S.health[x]).some(v=>v!==''&&v!==null)).length} / ${days.length}</b></div>
+   <div class="tabs mt"><button class="tab${U.healthRange===7?' active':''}" data-act="hRange" data-v="7">Апталық</button><button class="tab${U.healthRange===30?' active':''}" data-act="hRange" data-v="30">Айлық</button></div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h4 style="margin-top:0">Көңіл күй, энергия, стресс, ұйқы сапасы (1–5)</h4>${lineChart([{name:'Көңіл күй',color:'#E3A08A',values:g('mood')},{name:'Энергия',color:'#9DBE8F',values:g('energy')},{name:'Стресс',color:'#B79AC8',values:g('stress')},{name:'Ұйқы сапасы',color:'#8FB3CC',values:g('sleepQ')}],lab,{min:0,max:5})}</div>
+  <div class="card"><h4 style="margin-top:0">Ұйқы ұзақтығы (сағат)</h4>${barChart(g('sleep').map(v=>v||0),lab,{h:170,color:'#BFD6E4',goal:8,fmt:v=>v+' сағ'})}<div class="tiny muted">Үзік сызық — 8 сағат</div></div>
+  <div class="card"><h4 style="margin-top:0">Дене белсенділігі (минут)</h4>${barChart(g('activity').map(v=>v||0),lab,{h:150,color:'var(--ok)',fmt:v=>v+' мин'})}</div>
+  <div class="card"><h4 style="margin-top:0">Демалыс уақыты (минут)</h4>${barChart(g('rest').map(v=>v||0),lab,{h:150,color:'var(--rose)',fmt:v=>v+' мин'})}</div>
+ </div>`};
+const hRec=()=>(S.health[U.healthDate]=S.health[U.healthDate]||{});
+A.hShift=el=>{U.healthDate=addDays(U.healthDate,+el.dataset.d);render()};
+C.hPick=el=>{if(isValidDate(el.value)){U.healthDate=el.value;render()}};
+A.hRange=el=>{U.healthRange=+el.dataset.v;render()};
+A.hMood=el=>{const r=hRec(),v=+el.dataset.v;r.mood=r.mood===v?null:v;commit()};
+C.healthF=el=>{const r=hRec(),v=el.value;r[el.dataset.f]=v===''?'':num(v);commit()};
+I.healthNote=el=>{hRec().note=el.value;liveSave()};
+
+/* ================== ЖЕКЕ КҮНДЕЛІК ================== */
+R.journal=()=>{
+ const d=U.journalDate,J=S.journal[d]||{a:[],free:''};const q=U.journalQ.toLowerCase();
+ let E=Object.keys(S.journal).filter(k=>{const j=S.journal[k];return (j.a||[]).some(x=>x)||j.free}).sort().reverse();
+ if(q)E=E.filter(k=>{const j=S.journal[k];return k.includes(q)||fmtDate(k).toLowerCase().includes(q)||[...(j.a||[]),j.free||''].join(' ').toLowerCase().includes(q)});
+ return head('Жеке күнделік','рефлексия',`<button class="btn sm" data-act="jShift" data-d="-1">‹</button><input type="date" value="${d}" data-ch="jPick" style="width:auto"><button class="btn sm" data-act="jShift" data-d="1">›</button>${d!==todayStr()?'<button class="btn sm" data-act="jToday">Бүгін</button>':''}`)+`
+ <div class="grid g3">
+  <div class="card span2"><div class="hand" style="font-size:28px">${fmtDate(d,true)}</div>
+   ${JOURNAL_Q.map((qq,i)=>`<label class="f mt-s"><span style="font-family:var(--f-title);font-size:19px;color:var(--text);font-weight:600">${qq}</span><textarea data-in="jrn" data-i="${i}" rows="2">${esc((J.a||[])[i]||'')}</textarea></label>`).join('')}
+   <label class="f mt-s"><span style="font-family:var(--f-title);font-size:19px;color:var(--text);font-weight:600">Еркін жазба</span><textarea data-in="jrn" data-i="free" rows="5">${esc(J.free||'')}</textarea></label>
+   <div class="tiny muted">Жазбалар автоматты түрде сақталады.</div></div>
+  <div class="card"><h4 style="margin-top:0">Жазбалар (${E.length})</h4><input type="search" id="jrnSearch" placeholder="Күні немесе мәтіні бойынша іздеу…" value="${esc(U.journalQ)}" data-in="jrnSearch">
+   <div style="max-height:620px;overflow-y:auto" class="mt-s"><ul class="list">${E.map(k=>{const j=S.journal[k];const snip=[...(j.a||[]),j.free||''].filter(Boolean).join(' · ');return `<li class="item" style="cursor:pointer;${k===d?'background:var(--peach);border-radius:10px;padding-left:6px':''}" data-act="jOpen" data-date="${k}"><div class="grow"><b>${fmtDate(k)}</b><div class="meta">${esc(snip.slice(0,90))}${snip.length>90?'…':''}</div></div></li>`}).join('')||'<div class="small muted">Жазба табылмады</div>'}</ul></div></div>
+ </div>`};
+A.jShift=el=>{U.journalDate=addDays(U.journalDate,+el.dataset.d);render()};
+A.jToday=()=>{U.journalDate=todayStr();render()};
+C.jPick=el=>{if(isValidDate(el.value)){U.journalDate=el.value;render()}};
+A.jOpen=el=>{U.journalDate=el.dataset.date;render()};
+I.jrn=el=>{const d=U.journalDate;const J=S.journal[d]=S.journal[d]||{a:[],free:''};if(el.dataset.i==='free')J.free=el.value;else{J.a=J.a||[];J.a[+el.dataset.i]=el.value}
+ if(!(J.a||[]).some(x=>x)&&!J.free)delete S.journal[d];liveSave()};
+let jsT;I.jrnSearch=el=>{U.journalQ=el.value;clearTimeout(jsT);jsT=setTimeout(()=>{U.refocus='#jrnSearch';render()},250)};
+
+/* ================== МАҚСАТТАР ================== */
+const goalPct=g=>(g.steps||[]).length?pct(g.steps.filter(s=>s.done).length,g.steps.length):clamp(num(g.pct),0,100);
+R.goals=()=>{
+ const tab=U.goalTab,tabs=['Барлығы',...GOAL_CATS];
+ const L=tab==='Барлығы'?S.goals:S.goals.filter(g=>g.cat===tab);
+ const avg=S.goals.length?Math.round(S.goals.reduce((a,g)=>a+goalPct(g),0)/S.goals.length):0;
+ let body;
+ if(tab==='Армандар картасы'){body=`<div class="vision">${L.map(g=>{const im=safeUrl(g.img);return `<div class="vcard">${im?`<img src="${esc(im)}" alt="">`:`<div class="vph">${esc(g.title)}</div>`}<div class="vc">${esc(g.title)}</div>${g.desc?`<div class="small" style="padding:0 14px 8px">${esc(g.desc)}</div>`:''}<div class="row no-print" style="padding:0 12px 12px"><button class="btn xs" data-act="goalEdit" data-id="${g.id}">Өзгерту</button><button class="btn xs danger" data-act="goalDel" data-id="${g.id}">Өшіру</button></div></div>`}).join('')}</div>${L.length?'':'<div class="card"><div class="empty">Армандар картасы бос. Суреті бар арман қосыңыз ✨</div></div>'}`}
+ else body=`<div class="grid g3">${L.map(g=>{const p=goalPct(g),im=safeUrl(g.img);const late=g.deadline&&g.deadline<todayStr()&&p<100;return `<div class="card"><div class="goal-img">${im?`<img src="${esc(im)}" alt="">`:esc(g.cat)}</div>
+  <div class="row between"><span class="chip">${esc(g.cat)}</span>${g.deadline?`<span class="tiny ${late?'neg':'muted'}">⏰ ${fmtDate(g.deadline)}</span>`:''}</div>
+  <div style="font-family:var(--f-title);font-size:23px;font-weight:600;line-height:1.15;margin:8px 0 4px">${esc(g.title)}</div>${g.desc?`<div class="small muted">${esc(g.desc)}</div>`:''}
+  <div class="row between small mt-s"><span>Орындалу</span><b>${p}%</b></div>${progress(p)}
+  <h4 style="font-size:17px">Шағын қадамдар</h4><ul class="list">${(g.steps||[]).map(s=>`<li class="item">${check(s.done,'stepToggle',`data-g="${g.id}" data-id="${s.id}"`)}<div class="grow small${s.done?' done-text':''}">${esc(s.t)}</div><button class="icon-btn no-print" data-act="stepDel" data-g="${g.id}" data-id="${s.id}">✕</button></li>`).join('')}</ul>
+  <input type="text" class="line-input no-print" placeholder="+ қадам (Enter)" data-enter="stepAdd" data-g="${g.id}" id="st-${g.id}">
+  <div class="row mt-s no-print"><button class="btn xs" data-act="goalEdit" data-id="${g.id}">Өзгерту</button><button class="btn xs danger" data-act="goalDel" data-id="${g.id}">Өшіру</button></div></div>`}).join('')}${L.length?'':'<div class="card span2"><div class="empty">Бұл санатта мақсат жоқ</div></div>'}</div>`;
+ return head('Мақсаттар мен армандар',`жалпы орындалу: ${avg}%`,`<button class="btn primary sm" data-act="goalAdd">+ ${tab==='Армандар картасы'?'Арман':'Мақсат'}</button>`)+`<div class="tabs">${tabs.map(c=>`<button class="tab${tab===c?' active':''}" data-act="goalTab" data-c="${c}">${c}${c!=='Барлығы'?` (${S.goals.filter(g=>g.cat===c).length})`:''}</button>`).join('')}</div>${body}`};
+A.goalTab=el=>{U.goalTab=el.dataset.c;render()};
+function goalModal(g){const isNew=!g;g=g||{title:'',cat:U.goalTab==='Барлығы'?'Жылдық мақсаттар':U.goalTab,deadline:'',img:'',pct:0,desc:''};const hasData=g.img&&g.img.startsWith('data:');
+ openModal({title:isNew?'Жаңа мақсат':'Мақсатты өзгерту',body:`${fIn('Атауы','title',g.title,'text','required')}<div class="fgrid">${fSel('Санаты','cat',opts(GOAL_CATS,g.cat))}${fIn('Дедлайн','deadline',g.deadline,'date')}${fIn('Орындалу пайызы (қадамдар жоқ болса)','pct',g.pct||0,'number','min="0" max="100"')}<label class="f"><span>Сурет файлы</span><input type="file" accept="image/*" data-ch="goalImg"></label></div>
+  ${fIn('немесе сурет сілтемесі (URL)','img',hasData?'':g.img)}<input type="hidden" name="imgData" id="imgData" value="${hasData?'keep':''}"><div id="imgPrev" class="tiny muted">${hasData?'Жүктелген сурет сақтаулы':''}</div>${fTa('Сипаттама','desc',g.desc)}`,
+ onSave:d=>{if(!d.title){toast('Атауын жазыңыз');return false}let img=d.img;if(d.imgData==='keep')img=g.img;else if(d.imgData)img=d.imgData;
+  const o={title:d.title,cat:d.cat,deadline:d.deadline,pct:clamp(num(d.pct),0,100),img,desc:d.desc};if(isNew)S.goals.push({id:uid(),steps:[],...o});else Object.assign(g,o)}})}
+C.goalImg=el=>readImage(el.files[0],700,url=>{const h=$('#imgData');if(h){h.value=url;$('#imgPrev').innerHTML=`<img src="${url}" style="height:90px;border-radius:10px;margin-top:6px">`}});
+A.goalAdd=()=>goalModal();A.goalEdit=el=>goalModal(S.goals.find(g=>g.id===el.dataset.id));
+A.goalDel=el=>confirmBox('Мақсатты өшіресіз бе?',()=>{S.goals=S.goals.filter(g=>g.id!==el.dataset.id)},'Өшіру');
+K.stepAdd=el=>{const v=el.value.trim();if(!v)return;const g=S.goals.find(x=>x.id===el.dataset.g);if(!g)return;(g.steps=g.steps||[]).push({id:uid(),t:v,done:false});U.refocus='#'+el.id;commit()};
+A.stepToggle=el=>{const g=S.goals.find(x=>x.id===el.dataset.g);const s=g&&g.steps.find(x=>x.id===el.dataset.id);if(s){s.done=!s.done;if(goalPct(g)===100)toast('Мақсат орындалды! 🌸');commit()}};
+A.stepDel=el=>{const g=S.goals.find(x=>x.id===el.dataset.g);if(g){g.steps=g.steps.filter(x=>x.id!==el.dataset.id);commit()}};
+
+/* ================== ЖАЗБАЛАР ЖӘНЕ ҚҰРАЛДАР ================== */
+const NOTE_TABS={quick:'Жылдам жазбалар',shopping:'Сатып алу тізімі',ideas:'Идеялар жинағы',links:'Маңызды сілтемелер',achievements:'Жетістіктер күнделігі',pomodoro:'Помодоро',search:'Іздеу және сүзгі',archive:'Мұрағат'};
+function pomoLeft(){const P=S.pomo;return P.running?Math.max(0,Math.ceil((P.endAt-Date.now())/1000)):P.left}
+R.notes=()=>{
+ const tab=U.notesTab,N=S.notes;let body='';
+ const textList=(k,ph)=>`<div class="card mb"><textarea id="nt-${k}" placeholder="${ph}" rows="3"></textarea><div class="row mt-s"><button class="btn primary sm" data-act="noteAdd" data-k="${k}">Қосу</button></div></div>
+  <div class="grid g3">${N[k].slice().reverse().map(x=>`<div class="card"><div class="tiny muted">${fmtDate(x.date)}</div><div style="white-space:pre-wrap;word-break:break-word" class="mt-s">${esc(x.text)}</div><div class="row mt-s no-print"><button class="btn xs" data-act="noteEdit" data-k="${k}" data-id="${x.id}">Өзгерту</button><button class="btn xs danger" data-act="noteDel" data-k="${k}" data-id="${x.id}">Өшіру</button></div></div>`).join('')||'<div class="card span2"><div class="empty">Әзірге бос</div></div>'}</div>`;
+ if(tab==='quick')body=textList('quick','Жылдам жазба…');
+ if(tab==='ideas')body=textList('ideas','Жаңа идея…');
+ if(tab==='shopping'){const L=N.shopping;body=`<div class="card" style="max-width:640px"><div class="row" style="flex-wrap:nowrap"><input type="text" id="shopNew" placeholder="Не сатып алу керек? (Enter)" data-enter="shopAdd"><button class="btn primary" data-act="shopAddBtn">Қосу</button></div>
+  <ul class="list mt-s">${L.map(x=>`<li class="item">${check(x.done,'shopToggle',`data-id="${x.id}"`)}<div class="grow${x.done?' done-text':''}">${esc(x.t)}</div><button class="icon-btn" data-act="shopDel" data-id="${x.id}">✕</button></li>`).join('')||'<div class="small muted">Тізім бос</div>'}</ul>
+  ${L.some(x=>x.done)?'<button class="btn xs mt-s" data-act="shopClear">Сатып алынғандарды тазалау</button>':''}</div>`}
+ if(tab==='links')body=`<div class="card mb" style="max-width:720px"><div class="fgrid"><label class="f"><span>Атауы</span><input type="text" id="lnT"></label><label class="f"><span>Сілтеме</span><input type="url" id="lnU" placeholder="https://"></label></div><button class="btn primary sm" data-act="linkAdd">Қосу</button></div>
+  <div class="card" style="max-width:720px">${N.links.length?`<ul class="list">${N.links.map(x=>`<li class="item"><div class="grow">${safeUrl(x.url)?`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>`:esc(x.title)}<div class="meta">${esc(x.url)}</div></div><button class="icon-btn" data-act="linkDel" data-id="${x.id}">✕</button></li>`).join('')}</ul>`:'<div class="empty">Сілтеме жоқ</div>'}</div>`;
+ if(tab==='achievements')body=`<div class="card mb" style="max-width:720px"><div class="row" style="flex-wrap:nowrap"><input type="date" id="acD" value="${todayStr()}" style="width:160px"><input type="text" id="acT" placeholder="Жетістігім… (Enter)" data-enter="achAdd"><button class="btn primary" data-act="achAddBtn">Қосу</button></div></div>
+  <div class="card" style="max-width:720px">${N.achievements.length?`<ul class="list">${N.achievements.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<li class="item"><span>🌟</span><div class="grow"><div>${esc(x.t)}</div><div class="meta">${fmtDate(x.date)}</div></div><button class="icon-btn" data-act="achDel" data-id="${x.id}">✕</button></li>`).join('')}</ul>`:'<div class="empty">Әр жетістігіңді жазып отыр — кішкентайы да маңызды</div>'}</div>`;
+ if(tab==='pomodoro'){const P=S.pomo,left=pomoLeft(),tot=P.mode*60;const today=S.pomoLog[todayStr()]||0;
+  body=`<div class="grid g2"><div class="card" style="text-align:center"><div class="tabs" style="justify-content:center"><button class="tab${P.mode===25?' active':''}" data-act="pomoMode" data-v="25">25 минут</button><button class="tab${P.mode===50?' active':''}" data-act="pomoMode" data-v="50">50 минут</button></div>
+   <div style="display:flex;justify-content:center">${ring(100-pct(left,tot),210,'')}</div><div class="pomo-time" data-pomo="1" style="margin-top:-140px;margin-bottom:90px">${pad(Math.floor(left/60))}:${pad(left%60)}</div>
+   <div class="row" style="justify-content:center"><button class="btn primary" data-act="pomoStart">${P.running?'⏸ Үзіліс':'▶ Бастау'}</button><button class="btn" data-act="pomoReset">↺ Қайта бастау</button></div></div>
+   <div class="card"><h4 style="margin-top:0">Фокус статистикасы</h4><div class="big-num">${today}</div><div class="small muted">бүгін аяқталған сессия</div>
+   <div class="mt">${barChart([...Array(7)].map((_,i)=>S.pomoLog[addDays(todayStr(),i-6)]||0),[...Array(7)].map((_,i)=>WDS[dow(addDays(todayStr(),i-6))]),{h:140})}</div>
+   <p class="small muted">Таймер басқа бөлімдерге ауысқанда да жұмыс істей береді — жоғарғы жолақта көрінеді. Сессия аяқталғанда қысқа дыбыс шығады.</p></div></div>`}
+ if(tab==='search'){const s=U.search;const res=searchAll(s);
+  body=`<div class="card mb"><div class="grid g4" style="gap:10px"><input type="search" id="srchQ" placeholder="Іздеу…" value="${esc(s.q)}" data-in="srchQ"><select data-ch="srch" data-f="type">${opts([['all','Барлық түрі'],['task','Тапсырмалар'],['deadline','Дедлайндар'],['note','Жазбалар'],['journal','Күнделік'],['goal','Мақсаттар']],s.type)}</select><select data-ch="srch" data-f="cat">${opts([['all','Барлық санат'],...TASK_CATS],s.cat)}</select><select data-ch="srch" data-f="status">${opts([['all','Барлық мәртебе'],['active','Орындалмаған'],['done','Орындалған']],s.status)}</select></div></div>
+  <div class="card searchres"><div class="small muted mb" style="margin-bottom:6px">Табылды: ${res.length}</div>${res.length?`<ul class="list">${res.slice(0,200).map(r=>`<li class="item" data-act="srchGo" data-sec="${r.sec}" data-date="${r.date||''}"><span class="chip">${r.type}</span><div class="grow"><div class="title${r.done?' done-text':''}">${esc(r.title)}</div><div class="meta">${esc(r.meta)}</div></div></li>`).join('')}</ul>`:'<div class="empty">Ештеңе табылмады</div>'}</div>`}
+ if(tab==='archive'){const at=S.tasks.filter(t=>t.archived),ad=S.deadlines.filter(d=>d.archived),oldDone=S.tasks.filter(t=>!t.archived&&!isRep(t)&&t.done&&t.date<todayStr()).length;
+  body=`<div class="card mb"><div class="row between"><div><b>Орындалған ескі тапсырмалар:</b> ${oldDone}</div><button class="btn sm" data-act="archiveOld" ${oldDone?'':'disabled'}>Мұрағатқа ауыстыру</button></div><div class="tiny muted mt-s">Бүгінге дейінгі орындалған тапсырмалар жоспарлардан жасырылып, осы жерде сақталады.</div></div>
+  <div class="grid g2"><div class="card"><h4 style="margin-top:0">Мұрағаттағы тапсырмалар (${at.length})</h4>${at.length?`<ul class="list">${at.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<li class="item"><div class="grow"><div class="${t.done?'done-text':''}">${esc(t.title)}</div><div class="meta">${fmtShort(t.date)} · ${esc(t.cat)}</div></div><button class="btn xs" data-act="archiveTask" data-id="${t.id}">Қайтару</button><button class="icon-btn" data-act="delTask" data-id="${t.id}">✕</button></li>`).join('')}</ul>`:'<div class="small muted">Бос</div>'}</div>
+  <div class="card"><h4 style="margin-top:0">Мұрағаттағы дедлайндар (${ad.length})</h4>${ad.length?`<ul class="list">${ad.map(d=>`<li class="item"><div class="grow"><div class="done-text">${esc(d.title)}</div><div class="meta">${fmtShort(d.date)}</div></div><button class="btn xs" data-act="dlRestore" data-id="${d.id}">Қайтару</button></li>`).join('')}</ul>`:'<div class="small muted">Бос</div>'}</div></div>`}
+ return head('Жазбалар','жылдам жазбалар мен құралдар')+`<div class="tabs">${Object.entries(NOTE_TABS).map(([k,v])=>`<button class="tab${tab===k?' active':''}" data-act="notesTab" data-t="${k}">${v}</button>`).join('')}</div>${body}`};
+A.notesTab=el=>{U.notesTab=el.dataset.t;render()};
+A.goPomo=()=>{U.notesTab='pomodoro';go('notes')};
+A.noteAdd=el=>{const k=el.dataset.k,ta=$('#nt-'+k);const v=ta.value.trim();if(!v)return;S.notes[k].push({id:uid(),text:v,date:todayStr()});commit()};
+A.noteEdit=el=>{const k=el.dataset.k,x=S.notes[k].find(n=>n.id===el.dataset.id);if(!x)return;openModal({title:'Жазбаны өзгерту',body:fTa('Мәтін','text',x.text,'rows="7"'),onSave:d=>{if(!d.text)return false;x.text=d.text}})};
+A.noteDel=el=>confirmBox('Жазбаны өшіресіз бе?',()=>{S.notes[el.dataset.k]=S.notes[el.dataset.k].filter(n=>n.id!==el.dataset.id)},'Өшіру');
+K.shopAdd=el=>{const v=el.value.trim();if(!v)return;S.notes.shopping.push({id:uid(),t:v,done:false});U.refocus='#shopNew';commit()};A.shopAddBtn=()=>K.shopAdd($('#shopNew'));
+A.shopToggle=el=>{const x=S.notes.shopping.find(k=>k.id===el.dataset.id);if(x){x.done=!x.done;commit()}};
+A.shopDel=el=>{S.notes.shopping=S.notes.shopping.filter(k=>k.id!==el.dataset.id);commit()};
+A.shopClear=()=>{S.notes.shopping=S.notes.shopping.filter(k=>!k.done);commit()};
+A.linkAdd=()=>{const t=$('#lnT').value.trim(),u=$('#lnU').value.trim();if(!u){toast('Сілтемені енгізіңіз');return}S.notes.links.push({id:uid(),title:t||u,url:u});commit()};
+A.linkDel=el=>{S.notes.links=S.notes.links.filter(k=>k.id!==el.dataset.id);commit()};
+K.achAdd=()=>{const t=$('#acT').value.trim(),d=$('#acD').value;if(!t)return;S.notes.achievements.push({id:uid(),t,date:isValidDate(d)?d:todayStr()});U.refocus='#acT';commit()};A.achAddBtn=()=>K.achAdd();
+A.achDel=el=>{S.notes.achievements=S.notes.achievements.filter(k=>k.id!==el.dataset.id);commit()};
+A.archiveOld=()=>{let n=0;S.tasks.forEach(t=>{if(!t.archived&&!isRep(t)&&t.done&&t.date<todayStr()){t.archived=true;n++}});toast(n+' тапсырма мұрағатқа ауыстырылды');commit()};
+function searchAll(s){const q=s.q.trim().toLowerCase(),R0=[];const m=x=>!q||String(x||'').toLowerCase().includes(q);
+ const st=d=>s.status==='all'||(s.status==='done')===!!d;const ct=c=>s.cat==='all'||c===s.cat;
+ if(s.type==='all'||s.type==='task')S.tasks.forEach(t=>{const d=isRep(t)?isDone(t,todayStr()):t.done;if((m(t.title)||m(t.note))&&st(d)&&ct(t.cat))R0.push({type:'Тапсырма',title:t.title,meta:`${fmtDate(t.date)} · ${t.cat}${isRep(t)?' · '+REPEATS[t.repeat]:''}${t.archived?' · мұрағат':''}`,done:d,sec:'daily',date:t.date})});
+ if(s.type==='all'||s.type==='deadline')S.deadlines.forEach(x=>{if((m(x.title)||m(x.note))&&st(x.archived)&&ct(x.cat))R0.push({type:'Дедлайн',title:x.title,meta:fmtDate(x.date)+' '+(x.time||'')+' · '+(x.cat||''),done:x.archived,sec:'deadlines'})});
+ if(s.cat==='all'){
+  if(s.type==='all'||s.type==='note')['quick','ideas'].forEach(k=>S.notes[k].forEach(x=>{if(m(x.text)&&s.status!=='done')R0.push({type:k==='quick'?'Жазба':'Идея',title:x.text.slice(0,120),meta:fmtDate(x.date),sec:'notes'})}));
+  if(s.type==='all'||s.type==='journal')Object.keys(S.journal).forEach(k=>{const j=S.journal[k];const tx=[...(j.a||[]),j.free||''].join(' ');if(q&&m(tx)&&s.status!=='done')R0.push({type:'Күнделік',title:fmtDate(k),meta:tx.slice(0,100),sec:'journal',date:k})});
+  if(s.type==='all'||s.type==='goal')S.goals.forEach(g=>{const d=goalPct(g)>=100;if((m(g.title)||m(g.desc))&&st(d))R0.push({type:'Мақсат',title:g.title,meta:g.cat+' · '+goalPct(g)+'%',done:d,sec:'goals'})});
+ }
+ return R0}
+let sqT;I.srchQ=el=>{U.search.q=el.value;clearTimeout(sqT);sqT=setTimeout(()=>{U.refocus='#srchQ';render()},250)};
+C.srch=el=>{U.search[el.dataset.f]=el.value;render()};
+A.srchGo=el=>{const s=el.dataset.sec,d=el.dataset.date;if(s==='daily'&&d)U.dailyDate=d;if(s==='journal'&&d)U.journalDate=d;go(s)};
+/* Помодоро */
+A.pomoMode=el=>{const P=S.pomo;if(P.running){toast('Алдымен таймерді тоқтатыңыз');return}P.mode=+el.dataset.v;P.left=P.mode*60;commit()};
+A.pomoStart=()=>{const P=S.pomo;if(P.running){P.left=pomoLeft();P.running=false}else{if(P.left<=0)P.left=P.mode*60;P.endAt=Date.now()+P.left*1000;P.running=true;initAudio()}commit()};
+A.pomoReset=()=>{const P=S.pomo;P.running=false;P.left=P.mode*60;commit()};
+let audioCtx=null;function initAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}}
+function beep(){try{initAudio();if(!audioCtx)return;[0,.35,.7].forEach((t,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=[660,784,988][i];g.gain.setValueAtTime(0,audioCtx.currentTime+t);g.gain.linearRampToValueAtTime(.18,audioCtx.currentTime+t+.03);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+t+.3);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+.32)})}catch(e){}}
+
+/* ================== БАПТАУЛАР ================== */
+R.settings=()=>{
+ const st=S.settings,size=(()=>{try{return (JSON.stringify(S).length/1024).toFixed(1)}catch(e){return '?'}})();const y0=kz().getUTCFullYear();
+ return head('Баптаулар','планерді өзіңе ыңғайлап ал')+`
+ <div class="grid g2">
+  <div class="card"><h3>Жеке баптаулар</h3>
+   <label class="f"><span>Пайдаланушы есімі</span><input type="text" value="${esc(st.name)}" data-ch="setName" placeholder="Есіміңіз"></label>
+   <div class="fgrid"><label class="f"><span>Әдепкі жыл</span><select data-ch="setYM" data-f="year">${opts([['','Ағымдағы жыл'],...[...Array(11)].map((_,i)=>[y0-3+i,y0-3+i])],st.year??'')}</select></label>
+   <label class="f"><span>Әдепкі ай (айлық жоспар)</span><select data-ch="setYM" data-f="month">${opts([['','Ағымдағы ай'],...MONTHS.map((m,i)=>[i,m])],st.month??'')}</select></label>
+   <label class="f"><span>Күндік су мақсаты (мл)</span><input type="number" min="250" step="50" value="${st.waterGoal}" data-ch="setNum" data-f="waterGoal"></label>
+   <label class="f"><span>Күндік оқу мақсаты (бет)</span><input type="number" min="1" value="${st.readGoal}" data-ch="setNum" data-f="readGoal"></label>
+   <label class="f"><span>Жылдық кітап мақсаты</span><input type="number" min="1" value="${st.bookYearGoal}" data-ch="setNum" data-f="bookYearGoal"></label>
+   <label class="f"><span>Режим</span><select data-ch="setTheme">${opts([['light','Ашық режим'],['dark','Қараңғы режим']],st.theme)}</select></label></div></div>
+  <div class="card"><h3>Бөлімдерді көрсету</h3><p class="small muted">Қажетсіз бөлімдерді жасыруға болады. Деректері өшпейді.</p>
+   <div class="grid g2" style="gap:6px 14px">${SECTIONS.filter(s=>s.id!=='home'&&s.id!=='settings').map(s=>`<label class="row small" style="cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-ch="hideSec" data-id="${s.id}" ${st.hidden.includes(s.id)?'':'checked'}> ${s.name}</label>`).join('')}</div>
+   <label class="row small mt" style="cursor:pointer"><input type="checkbox" data-ch="hideCycleHome" ${st.hideCycleHome?'checked':''}> Етеккір циклін басты бетте көрсетпеу</label></div>
+  <div class="card"><h3>Деректер</h3><p class="small muted">Барлық мәліметтер осы браузердің localStorage жадында автоматты сақталады (қазір ≈ ${size} КБ). Басқа құрылғыға көшіру немесе резервтік көшірме жасау үшін экспорттаңыз.</p>
+   <div class="row"><button class="btn primary sm" data-act="exportJson">JSON экспорттау</button><button class="btn sm" data-act="importJson">JSON файлынан жүктеу</button><button class="btn sm" data-act="csv">Қаржыны CSV жүктеу</button><button class="btn sm" data-act="print">Басып шығару / PDF</button></div>
+   <p class="tiny muted mt-s">PDF ретінде сақтау: «Басып шығару» терезесінде принтер орнына «PDF ретінде сақтау» таңдаңыз. Әр бөлімді жеке басып шығаруға болады.</p></div>
+  <div class="card"><h3>Деректерді өшіру</h3><p class="small">Бұл әрекеттерді қайтару мүмкін емес. Алдымен JSON экспорттауды ұсынамыз.</p>
+   <div class="row"><button class="btn sm danger" data-act="cycWipe">Етеккір деректерін өшіру</button><button class="btn sm danger" data-act="wipeAll">Барлық мәліметтерді өшіру</button></div></div>
+ </div>`};
+C.setName=el=>{S.settings.name=el.value.trim().slice(0,60);commit()};
+C.setYM=el=>{const v=el.value;const now=kz();if(el.dataset.f==='year'){S.settings.year=v===''?null:+v;U.year=S.settings.year||now.getUTCFullYear();U.mY=U.year}else{S.settings.month=v===''?null:+v;U.mM=v===''?now.getUTCMonth():+v}commit()};
+C.setNum=el=>{const v=Math.round(num(el.value));const min={waterGoal:250,readGoal:1,bookYearGoal:1}[el.dataset.f];if(v<min){toast('Мән тым кіші');render();return}S.settings[el.dataset.f]=v;commit()};
+C.setTheme=el=>{S.settings.theme=el.value;commit()};
+C.hideSec=el=>{const id=el.dataset.id,H=S.settings.hidden;if(el.checked)S.settings.hidden=H.filter(x=>x!==id);else if(!H.includes(id))H.push(id);commit()};
+A.exportJson=()=>{download('menin-omirim-'+todayStr()+'.json',JSON.stringify(S,null,1),'application/json');toast('Деректер JSON ретінде жүктелді')};
+A.importJson=()=>$('#importFile').click();
+$('#importFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const fr=new FileReader();fr.onload=()=>{let o;try{o=JSON.parse(fr.result)}catch(err){toast('Файл оқылмады: JSON форматы дұрыс емес');return}
+ if(!o||typeof o!=='object'||!o.settings){toast('Бұл файл «Менің өмірім» планерінің деректері емес');return}
+ confirmBox('Қазіргі барлық деректер файлдағы мәліметтермен ауыстырылады. Жалғастырасыз ба?',()=>{S=normalize(o);toast('Деректер сәтті жүктелді')},'Жүктеу')};fr.readAsText(f)});
+A.wipeAll=()=>openModal({title:'Барлық мәліметтерді өшіру',body:`<p>Барлық жоспарлар, қаржы, күнделік және басқа деректер біржола өшіріледі.</p><label class="f"><span>Растау үшін <b>ӨШІРУ</b> деп жазыңыз</span><input type="text" name="c" autocomplete="off"></label>`,saveText:'Біржола өшіру',
+ onSave:d=>{if(d.c.toUpperCase()!=='ӨШІРУ'){toast('Растау сөзі сәйкес емес');return false}S=defaults();try{localStorage.removeItem(KEY)}catch(e){}U.sec='home';toast('Барлық мәліметтер өшірілді')}});
+
+/* ================== ТАЙМЕР (секунд сайын) ================== */
+let lastDay=todayStr();
+function tick(){
+ const now=kz(),hm=pad(now.getUTCHours())+':'+pad(now.getUTCMinutes());
+ const c=$('#clock');if(c)c.textContent=hm+':'+pad(now.getUTCSeconds());
+ $('#tbDate').textContent=fmtDate(todayStr(),true)+' · '+hm;
+ document.querySelectorAll('[data-due]').forEach(el=>{el.textContent=countdown(+el.dataset.due)});
+ const T=S.diploma.timer;
+ document.querySelectorAll('[data-diptimer="cur"]').forEach(el=>el.textContent=T.running?fmtDur((Date.now()-T.start)/1000):'00:00:00');
+ document.querySelectorAll('[data-diptimer="today"]').forEach(el=>el.textContent=fmtHM(dipTimeOn(todayStr())));
+ const dp=$('#dipPill');dp.style.display=T.running?'':'none';if(T.running)dp.textContent='🎓 '+fmtDur((Date.now()-T.start)/1000);
+ const P=S.pomo,pp=$('#pomoPill');
+ if(P.running){const left=pomoLeft();const txt=pad(Math.floor(left/60))+':'+pad(left%60);pp.style.display='';pp.textContent='⏱ '+txt;document.querySelectorAll('[data-pomo]').forEach(el=>el.textContent=txt);
+  if(left<=0){P.running=false;P.left=P.mode*60;const t=todayStr();S.pomoLog[t]=(S.pomoLog[t]||0)+1;beep();toast('Помодоро аяқталды! Қысқа үзіліс жасаңыз 🌿');commit();return}}
+ else pp.style.display='none';
+ const td=todayStr();if(td!==lastDay){const old=lastDay;lastDay=td;if(U.dailyDate===old)U.dailyDate=td;if(U.journalDate===old)U.journalDate=td;if(U.healthDate===old)U.healthDate=td;
+  const ae=document.activeElement;if(!$('#modalWrap').classList.contains('open')&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
+}
+
+
+/* ================== ХАБАРЛАНДЫРУЛАР (WEB PUSH) ================== */
+/* Принцип: клиент өз деректерінен «ескерту кестесін» (келесі 14 күн) жасайды.
+   Серверге тек {жасырын id, уақыт, мәтін} барады. Қаржы, күнделік, цикл мазмұны ешқашан жіберілмейді.
+   Құпия санаттар үшін мәтін — «Жеке еске салу»; бөлімді ашу ақпараты тек осы құрылғыда (id → бөлім). */
+const NK='meninOmirim_push_v1';
+const NEUTRAL={title:'Жеке еске салу',body:'Ашу үшін басыңыз.'};
+const NTYPES=[
+ {id:'daily',name:'Күндік жоспар',sec:'daily',desc:'Таңертең күнді жоспарлауды еске салады. Басты мақсаттар жазылса, жіберілмейді.'},
+ {id:'water',name:'Су ішу',sec:'water',desc:'Белгілеген уақыт аралығында су ішуді еске салады. Күндік мақсат орындалса, тоқтайды.'},
+ {id:'diploma',name:'Дипломдық жұмыс',sec:'diploma',desc:'Күн сайын диплом жазуды еске салады. Бүгін уақыт тіркелсе, жіберілмейді.'},
+ {id:'books',name:'Кітап оқу',sec:'books',desc:'Күндік оқу мақсатын еске салады. Мақсат орындалса, жіберілмейді.'},
+ {id:'finance',name:'Қаржы',sec:'finance',priv:true,desc:'Күнделікті шығындарды тіркеуді еске салады. Мәтіні бейтарап. Бүгін шығын тіркелсе, жіберілмейді.'},
+ {id:'mandatory',name:'Міндетті жұмыстар',sec:'daily',desc:'Уақыты бар тапсырманың басталуын еске салады. Орындалған тапсырмаға жіберілмейді.'},
+ {id:'deadlines',name:'Шұғыл дедлайндар',sec:'deadlines',desc:'Мерзімге 7 күн, 3 күн, 1 күн және 1 сағат қалғанда. Диплом бөлімдерінің дедлайндары да кіреді.'},
+ {id:'cycle',name:'Етеккір циклі',sec:'cycle',priv:true,desc:'Болжамды күнге 3 және 1 күн қалғанда. Мәтіні бейтарап.'},
+ {id:'habits',name:'Әдеттер',sec:'habits',desc:'Орындалмаған күнделікті әдеттерді еске салады.'},
+ {id:'daySum',name:'Күн қорытындысы',sec:'journal',priv:true,desc:'Кешкі рефлексия. Күнделікте жазба болса, жіберілмейді. Мәтіні бейтарап.'},
+ {id:'weekSum',name:'Апта қорытындысы',sec:'weekly',priv:true,desc:'Апталық нәтижелерді талдау. Мәтіні бейтарап.'},
+ {id:'monthSum',name:'Ай қорытындысы',sec:'monthly',priv:true,desc:'Айдың соңғы күні мақсаттар мен қаржыны талдау. Мәтіні бейтарап.'}];
+const NTYPE=id=>NTYPES.find(x=>x.id===id);
+
+/* ---- құрылғыға тән деректер (экспортқа кірмейді) ---- */
+function devLoad(){try{const o=JSON.parse(localStorage.getItem(NK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+let DEV=devLoad();
+function devSave(){try{localStorage.setItem(NK,JSON.stringify(DEV))}catch(e){}}
+function devKey(){if(!DEV.key){const a=new Uint8Array(24);(window.crypto||{getRandomValues:x=>x.forEach((_,i)=>x[i]=Math.random()*256)}).getRandomValues(a);DEV.key=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');devSave()}return DEV.key}
+const NS={serverOk:null,err:'',last:'',syncedAt:0,timer:null,busy:false,lastItems:[],hasSub:null,cards:{},localSnz:[]};
+
+/* ---- IndexedDB: service worker үшін баптаулар ---- */
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('mo-push',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbSet(k,v){const d=await idbOpen();return new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function idbCfg(){try{await idbSet('cfg',{key:devKey(),api:DEV.api||'',code:DEV.code||'',vapid:DEV.vapid||''})}catch(e){}}
+
+/* ---- қысқа хэш: жасырын id ---- */
+function h53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+const nid=k=>{const s=k+'|'+devKey();return 'n'+h53(s,1).toString(36)+h53(s,2).toString(36)};
+
+/* ---- уақыт көмекшілері (UTC+5) ---- */
+const tmin=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const kzMin=ts=>{const d=new Date(ts+KZ_OFFSET);return d.getUTCHours()*60+d.getUTCMinutes()};
+const fmtAt=ts=>{const d=new Date(ts+KZ_OFFSET);return fmtShort(ymd(d))+', '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+function dndAdjust(ts,drop){const D=S.notif.dnd;if(!D.on)return ts;const f=tmin(D.from),t=tmin(D.to);if(f===t)return ts;const m=kzMin(ts);
+ const inside=f<t?(m>=f&&m<t):(m>=f||m<t);if(!inside)return ts;if(drop)return null;
+ let day=ymd(new Date(ts+KZ_OFFSET));if(f>t&&m>=f)day=addDays(day,1);return dueTs(day,D.to)}
+
+/* ================== КЕСТЕ ҚҰРАСТЫРУШЫ ================== */
+function buildSchedule(from){
+ from=from??Date.now();const N=S.notif,T=N.types,now=Date.now(),t0=todayStr(),HZ=now+14*864e5,out=[],sm=N.snoozeMin;
+ const push=(ty,key,at,title,body,o={})=>{
+  if(!(at>from&&at<=HZ))return;const def=NTYPE(ty);
+  const adj=dndAdjust(at,!!o.drop);if(adj===null||!(adj>from&&adj<=HZ))return;
+  const priv=!!def.priv||N.neutralAll;
+  out.push({ty,id:nid(key),at:adj,title:priv?NEUTRAL.title:title,body:priv?NEUTRAL.body:body,sm,sec:o.sec||def.sec,date:o.date||null,priv})};
+ const pushAgain=(ty,key,at,title,body,again,o)=>{push(ty,key,at,title,body,o);if(again>0)push(ty,key+'|a',at+again*60000,title,body,o)};
+ const days=[...Array(15)].map((_,i)=>addDays(t0,i));
+ const skip=N.skipDone;
+
+ if(T.daily.on)days.forEach(d=>{if(!T.daily.days.includes(dow(d)))return;if(d===t0&&skip&&getTop(d).some(g=>(g.t||'').trim()))return;
+  pushAgain('daily','d|'+d,dueTs(d,T.daily.time),'Күндік жоспар','Бүгінгі күнді жоспарлайтын уақыт келді.',+T.daily.again||0,{drop:false,date:d})});
+ if(T.water.on){const f=tmin(T.water.from),e=tmin(T.water.to),st=Math.max(15,+T.water.every||120);
+  days.forEach(d=>{if(!T.water.days.includes(dow(d)))return;if(d===t0&&skip&&waterSum(d)>=S.settings.waterGoal)return;
+   let n=0;for(let m=f;m<=e&&n<48;m+=st,n++)push('water','w|'+d+'|'+m,dueTs(d,hhmm(m)),'Су ішу уақыты','Бір стақан су ішіп ал.',{drop:true})})}
+ if(T.diploma.on)days.forEach(d=>{if(!T.diploma.days.includes(dow(d)))return;if(d===t0&&skip&&dipTimeOn(d)>0)return;
+  pushAgain('diploma','p|'+d,dueTs(d,T.diploma.time),'Дипломдық жұмыс','Бүгін дипломға біраз уақыт бөл.',+T.diploma.again||0)});
+ if(T.books.on)days.forEach(d=>{if(!T.books.days.includes(dow(d)))return;if(d===t0&&skip&&pagesOn(d)>=S.settings.readGoal)return;
+  pushAgain('books','b|'+d,dueTs(d,T.books.time),'Кітап оқу','Күндік оқу мақсатың: '+S.settings.readGoal+' бет.',+T.books.again||0)});
+ if(T.finance.on)days.forEach(d=>{if(!T.finance.days.includes(dow(d)))return;if(d===t0&&skip&&S.finance.tx.some(x=>x.type==='expense'&&x.date===d))return;
+  pushAgain('finance','f|'+d,dueTs(d,T.finance.time),'Қаржы','Бүгінгі шығындарды тіркеуді ұмытпа.',+T.finance.again||0)});
+ if(T.mandatory.on){const bef=Math.max(0,+T.mandatory.before||0);
+  S.tasks.filter(t=>!t.archived&&t.time&&(t.mandatory||T.mandatory.allTimed)).forEach(t=>{days.forEach(d=>{
+   if(!occurs(t,d))return;if(skip&&isDone(t,d))return;
+   push('mandatory','m|'+t.id+'|'+d,dueTs(d,t.time)-bef*60000,'Тапсырма басталады',`${t.time} · ${t.title}`+(bef?` (${bef} минуттан кейін)`:''),{date:d})})})}
+ if(T.deadlines.on){const leads=[[10080,'d7','7 күн қалды'],[4320,'d3','3 күн қалды'],[1440,'d1','1 күн қалды'],[60,'h1','1 сағат қалды']].filter(l=>T.deadlines[l[1]]);
+  S.deadlines.filter(x=>!x.archived).forEach(x=>{const due=dueTs(x.date,x.time);leads.forEach(([m,k,lab])=>push('deadlines','dl|'+x.id+'|'+k,due-m*60000,'Шұғыл дедлайн',`${x.title} — ${lab}`))});
+  S.diploma.sections.forEach((s,i)=>{if(!s.deadline||num(s.pct)>=100||!isValidDate(s.deadline))return;const due=dueTs(s.deadline,'23:59');
+   leads.filter(l=>l[1]!=='h1').forEach(([m,k,lab])=>push('deadlines','ds|'+i+'|'+s.deadline+'|'+k,due-m*60000,'Шұғыл дедлайн',`Диплом: ${DIP_SECTIONS[i]} — ${lab}`,{sec:'diploma'}))})}
+ if(T.cycle.on){const cs=cycleStats();if(cs.next&&cs.next>=t0)[[3,'d3'],[1,'d1']].filter(l=>T.cycle[l[1]]).forEach(([n,k])=>push('cycle','c|'+cs.next+'|'+k,dueTs(addDays(cs.next,-n),T.cycle.time),NEUTRAL.title,NEUTRAL.body))}
+ if(T.habits.on)days.forEach(d=>{if(!T.habits.days.includes(dow(d)))return;let body='Бүгінгі әдеттеріңді белгілеуді ұмытпа.';
+  if(d===t0){const H=S.habits.list;const left=H.filter(h=>!habitOn(h,d)).length;if(skip&&(!H.length||left===0))return;if(left)body=`Бүгін орындалмаған әдеттер: ${left}.`}
+  pushAgain('habits','h|'+d,dueTs(d,T.habits.time),'Әдеттер',body,+T.habits.again||0,{drop:true})});
+ if(T.daySum.on)days.forEach(d=>{if(!T.daySum.days.includes(dow(d)))return;if(d===t0&&skip){const j=S.journal[d];if(j&&((j.a||[]).some(x=>x)||j.free))return}
+  push('daySum','ds|'+d,dueTs(d,T.daySum.time),'Күн қорытындысы','Бүгінгі күнді қорытындылайтын уақыт.',{drop:true,date:d})});
+ if(T.weekSum.on)days.forEach(d=>{if(!T.weekSum.days.includes(dow(d)))return;push('weekSum','ws|'+d,dueTs(d,T.weekSum.time),'Апта қорытындысы','Апталық нәтижелерді талдайтын уақыт.')});
+ if(T.monthSum.on){const k=kz();for(let i=0;i<2;i++){const [y,m]=shiftMonth(k.getUTCFullYear(),k.getUTCMonth(),i);const d=dstr(y,m,daysIn(y,m));push('monthSum','ms|'+d,dueTs(d,T.monthSum.time),'Ай қорытындысы','Айлық мақсаттар мен қаржыны талдайтын уақыт.',{date:null})}}
+
+ const seen=new Set();return out.filter(x=>seen.has(x.id)?false:(seen.add(x.id),true)).sort((a,b)=>a.at-b.at).slice(0,500)}
+
+/* ================== СЕРВЕРМЕН БАЙЛАНЫС ================== */
+async function api(path,opt={}){
+ const base=(DEV.api||'').replace(/\/+$/,'');const h={'Content-Type':'application/json','Authorization':'Bearer '+devKey()};if(DEV.code)h['X-Access-Code']=DEV.code;
+ let r;try{r=await fetch(base+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined})}catch(e){throw new Error('сервермен байланыс жоқ')}
+ let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.error)||('HTTP '+r.status));return j}
+function notifSyncSoon(){if(!DEV.enabled)return;clearTimeout(NS.timer);NS.timer=setTimeout(()=>syncSchedule(false),2500)}
+async function syncSchedule(force){
+ if(!DEV.enabled||NS.busy)return;NS.busy=true;
+ try{const items=buildSchedule(),payload=items.map(i=>({id:i.id,at:i.at,title:i.title,body:i.body,sm:i.sm})),js=JSON.stringify(payload);NS.lastItems=items;
+  if(force||js!==NS.last){await api('/api/schedule',{method:'PUT',body:{items:payload}});NS.last=js}
+  const map={};items.forEach(i=>map[i.id]={sec:i.sec,date:i.date,title:i.title,body:i.body,at:i.at});DEV.map=map;devSave();
+  NS.serverOk=true;NS.err='';NS.syncedAt=Date.now()}
+ catch(e){NS.serverOk=false;NS.err=e.message}
+ finally{NS.busy=false;refreshNs()}}
+
+function b64u2u8(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const p='='.repeat((4-s.length%4)%4),b=atob(s+p),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>{try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+function pushUnsupported(){
+ if(location.protocol==='file:')return 'Push үшін планерді серверден (https) ашу керек. Файлды тікелей ашқанда ол жұмыс істемейді.';
+ if(!window.isSecureContext)return 'Push тек қауіпсіз (https) байланыста жұмыс істейді.';
+ if(!('serviceWorker' in navigator))return 'Бұл браузер Service Worker-ді қолдамайды.';
+ if(!('PushManager' in window)||!('Notification' in window))return isIOS()&&!isStandalone()?'iPhone/iPad-та алдымен планерді «Бөлісу → Басты экранға қосу» арқылы орнатып, сол белгішеден ашыңыз (iOS 16.4 немесе жаңарақ).':'Бұл браузер Push-ты қолдамайды.';
+ return ''}
+async function swRegister(){const reg=await navigator.serviceWorker.register('service-worker.js');await navigator.serviceWorker.ready;return reg}
+async function pushRegisterOnServer(subJson,vapid){await api('/api/subscribe',{method:'POST',body:{subscription:subJson}});DEV.enabled=true;DEV.vapid=vapid||DEV.vapid;devSave();await idbCfg();NS.hasSub=true;NS.last='';await syncSchedule(true)}
+async function pushEnable(){
+ const why=pushUnsupported();if(why){toast(why);return}
+ try{
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){toast('Хабарландыруға рұқсат берілмеді. Рұқсатты браузер немесе телефон баптауларынан беріңіз.');refreshNs();return}
+  await idbCfg();const reg=await swRegister();const vk=await api('/api/vapid-public-key');const key=b64u2u8(vk.key);
+  let sub=await reg.pushManager.getSubscription();
+  if(sub&&sub.options&&sub.options.applicationServerKey){const cur=new Uint8Array(sub.options.applicationServerKey);if(cur.length!==key.length||cur.some((v,i)=>v!==key[i])){await sub.unsubscribe();sub=null}}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+  await pushRegisterOnServer(sub.toJSON(),vk.key);toast('Хабарландырулар қосылды');
+ }catch(e){toast('Қосу мүмкін болмады: '+e.message)}
+ refreshNs()}
+async function pushDisable(){
+ try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();try{await api('/api/subscribe',{method:'DELETE'})}catch(e){}if(sub)await sub.unsubscribe()}catch(e){}
+ DEV.enabled=false;DEV.map={};devSave();NS.last='';NS.hasSub=false;toast('Хабарландырулар өшірілді');refreshNs()}
+async function nInit(){
+ NS.cards={};
+ try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+   navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='open')handleOpen(e.data.id)});
+   const reg=await navigator.serviceWorker.register('service-worker.js').catch(()=>null);
+   if(reg){await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription().catch(()=>null);NS.hasSub=!!sub;
+    if(DEV.enabled){
+     if('Notification' in window&&Notification.permission==='denied'){DEV.enabled=false;devSave()}
+     else if(!sub&&DEV.vapid&&Notification.permission==='granted'){try{const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u2u8(DEV.vapid)});await pushRegisterOnServer(s.toJSON(),DEV.vapid)}catch(e){NS.err=e.message}}
+     else if(sub){await idbCfg();syncSchedule(true)}}}}
+ }catch(e){NS.err=e.message}
+ try{const id=new URLSearchParams(location.search).get('n');if(id){handleOpen(id);try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}catch(e){}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&DEV.enabled)syncSchedule(true)});
+ setInterval(localTick,20000);setInterval(()=>{if(DEV.enabled)syncSchedule(true)},6*3600*1000);refreshNs()}
+
+/* ================== БЕТ ІШІНДЕГІ ЕСКЕРТУ ================== */
+function remBar(){let b=$('#remBar');if(!b){b=document.createElement('div');b.id='remBar';b.className='rem-bar no-print';document.body.appendChild(b)}return b}
+function showReminder(item){
+ NS.cards[item.id]=item;const old=document.querySelector(`.rem[data-id="${CSS.escape(item.id)}"]`);if(old)old.remove();
+ const el=document.createElement('div');el.className='rem';el.dataset.id=item.id;
+ el.innerHTML=`<div class="rt">${esc(item.title)}</div><div class="rb">${esc(item.body)}</div><div class="row" style="gap:6px"><button class="btn primary xs" data-act="remOpen" data-id="${esc(item.id)}">Ашу</button><span class="tiny muted">Кейінге қалдыру (мин):</span>${[10,15,30,60].map(m=>`<button class="btn xs" data-act="remSnooze" data-id="${esc(item.id)}" data-m="${m}">${m}</button>`).join('')}<button class="icon-btn" data-act="remClose" title="Жабу">✕</button></div>`;
+ remBar().appendChild(el)}
+function openItem(it){if(!it)return go('home');if(it.sec==='daily'&&it.date)U.dailyDate=it.date;if(it.sec==='journal'&&it.date)U.journalDate=it.date;go(it.sec||'home')}
+function handleOpen(id){const m=DEV.map||{};const it=m[id];if(it){const item={id,...it};openItem(item);showReminder(item)}else go('home')}
+A.remOpen=el=>{openItem(NS.cards[el.dataset.id]);const c=el.closest('.rem');if(c)c.remove()};
+A.remClose=el=>{const c=el.closest('.rem');if(c)c.remove()};
+A.remSnooze=async el=>{const it=NS.cards[el.dataset.id],m=+el.dataset.m;const c=el.closest('.rem');if(!it)return;
+ try{if(DEV.enabled)await api('/api/snooze',{method:'POST',body:{id:it.id,minutes:m,title:it.title,body:it.body}});else NS.localSnz.push({...it,id:it.id+'s'+Date.now(),at:Date.now()+m*60000});toast(`${m} минуттан кейін қайта еске салады`)}
+ catch(e){toast('Кейінге қалдыру мүмкін болмады: '+e.message)}if(c)c.remove()};
+function localTick(){
+ const N=S.notif;if(!N.inApp||DEV.enabled)return;const now=Date.now();DEV.fired=DEV.fired||{};
+ const due=buildSchedule(now-120000).filter(i=>i.at<=now);NS.localSnz=NS.localSnz.filter(s=>{if(s.at<=now){due.push(s);return false}return true});
+ let changed=false;due.forEach(i=>{if(DEV.fired[i.id])return;DEV.fired[i.id]=now;changed=true;showReminder(i);beep();
+  try{if(document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification(i.title,{body:i.body,tag:i.id,lang:'kk',icon:'icons/icon-192.png'})}catch(e){}});
+ for(const k in DEV.fired)if(now-DEV.fired[k]>2*864e5){delete DEV.fired[k];changed=true}
+ if(changed)devSave()}
+
+/* ================== ИНТЕРФЕЙС ================== */
+function nStatusHtml(){
+ const un=pushUnsupported(),perm=('Notification' in window)?Notification.permission:'—';
+ const row=(ok,t,d)=>`<div class="stline"><b>${ok===null?'•':ok?'✓':'✕'}</b><div><div>${t}</div>${d?`<div class="tiny muted">${d}</div>`:''}</div></div>`;
+ const pm={granted:'берілген',denied:'тыйым салынған',default:'әлі сұралмаған'}[perm]||perm;
+ return row(!un,'Осы құрылғы мен браузер Push-ты қолдайды',esc(un))+
+  row(perm==='granted'?true:perm==='denied'?false:null,'Хабарландыруға рұқсат: '+pm,perm==='denied'?'Рұқсатты браузер немесе телефон баптауларынан қосыңыз.':'')+
+  row(isIOS()?isStandalone():null,'Планер басты экранға орнатылған',isIOS()?'iPhone/iPad-та Push тек орнатылған қосымшада жұмыс істейді.':'Орнату міндетті емес, бірақ ыңғайлы (Android: меню → «Қосымшаны орнату»).')+
+  row(DEV.enabled?(NS.serverOk===false?false:true):null,DEV.enabled?'Осы құрылғы серверге қосылған':'Осы құрылғы серверге қосылмаған',
+   DEV.enabled?(NS.serverOk===false?'Қате: '+esc(NS.err):(NS.syncedAt?'Соңғы синхрондау: '+fmtAt(NS.syncedAt):'Синхрондалуда…')):'Төмендегі «Хабарландыруларды қосу» батырмасын басыңыз.')}
+function nActionsHtml(){
+ return `${DEV.enabled?`<button class="btn" data-act="nSync">Қазір синхрондау</button><button class="btn danger" data-act="pushDisable">Өшіру</button>`:`<button class="btn primary" data-act="pushEnable">Хабарландыруларды қосу</button>`}<button class="btn" data-act="nTestLocal">Сынақ: осы құрылғыда</button><button class="btn" data-act="nTestServer" ${DEV.enabled?'':'disabled'}>Сынақ: сервер арқылы</button>`}
+function refreshNs(){const a=$('#nStatus');if(a)a.innerHTML=nStatusHtml();const b=$('#nActions');if(b)b.innerHTML=nActionsHtml()}
+const nTgl=(p,on)=>`<label class="sw"><input type="checkbox" data-ch="nSet" data-p="${p}" ${on?'checked':''}><i></i></label>`;
+const nTime=(p,v)=>`<input type="time" value="${esc(v)}" data-ch="nSet" data-p="${p}" style="width:auto">`;
+const nDays=(ty,arr)=>`<div class="daypick">${WDS.map((w,i)=>`<label><input type="checkbox" data-ch="nDay" data-t="${ty}" data-i="${i}" ${arr.includes(i)?'checked':''}><span>${w}</span></label>`).join('')}</div>`;
+const nChk=(p,on,label)=>`<label class="row small" style="cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-ch="nSet" data-p="${p}" ${on?'checked':''}> ${label}</label>`;
+const nAgain=(ty,v)=>`<label class="row small"><span class="muted">Қайта еске салу:</span><select data-ch="nSet" data-p="types.${ty}.again" data-num="1" style="width:auto;padding:4px 8px">${opts([[0,'жоқ'],[30,'30 минуттан кейін'],[60,'1 сағаттан кейін'],[120,'2 сағаттан кейін']],v)}</select></label>`;
+function nTypeCard(def){
+ const c=S.notif.types[def.id];let ctl='';
+ if(def.id==='water')ctl=`<div class="row small"><span class="muted">Аралық:</span>${nTime('types.water.from',c.from)}<span>–</span>${nTime('types.water.to',c.to)}<span class="muted">әр</span><input type="number" min="15" max="720" step="15" value="${c.every}" data-ch="nSet" data-p="types.water.every" data-num="1" style="width:84px"><span class="muted">мин</span></div>${nDays('water',c.days)}`;
+ else if(def.id==='mandatory')ctl=`<label class="row small"><span class="muted">Басталуына дейін:</span><select data-ch="nSet" data-p="types.mandatory.before" data-num="1" style="width:auto;padding:4px 8px">${opts([[0,'дәл басталғанда'],[5,'5 минут'],[10,'10 минут'],[15,'15 минут'],[30,'30 минут'],[60,'1 сағат']],c.before)}</select></label>${nChk('types.mandatory.allTimed',c.allTimed,'Міндетті емес, уақыты бар барлық тапсырма үшін де')}`;
+ else if(def.id==='deadlines')ctl=`<div class="row small" style="gap:6px 16px">${nChk('types.deadlines.d7',c.d7,'7 күн')}${nChk('types.deadlines.d3',c.d3,'3 күн')}${nChk('types.deadlines.d1',c.d1,'1 күн')}${nChk('types.deadlines.h1',c.h1,'1 сағат')}</div>`;
+ else if(def.id==='cycle')ctl=`<div class="row small" style="gap:6px 16px">${nChk('types.cycle.d3',c.d3,'3 күн қалғанда')}${nChk('types.cycle.d1',c.d1,'1 күн қалғанда')}</div><div class="row small"><span class="muted">Уақыты:</span>${nTime('types.cycle.time',c.time)}</div><div class="tiny muted">Серверге тек хабарландырудың уақыты мен бейтарап мәтін барады, бірақ уақыттың өзі болжамды күнді аңғартуы мүмкін. Қаламасаңыз, өшіріп қойыңыз.</div>`;
+ else if(def.id==='monthSum')ctl=`<div class="row small"><span class="muted">Айдың соңғы күні:</span>${nTime('types.monthSum.time',c.time)}</div>`;
+ else{ctl=`<div class="row small"><span class="muted">Уақыты:</span>${nTime(`types.${def.id}.time`,c.time)}</div>${nDays(def.id,c.days)}`;if(c.again!==undefined)ctl+=nAgain(def.id,c.again)}
+ return `<div class="card n-type${c.on?'':' off'}"><div class="nh"><div><h4 style="margin:0">${def.name}${def.priv?' <span title="Құпия: мәтіні бейтарап" class="tiny">🔒</span>':''}</h4><div class="tiny muted">${def.desc}</div></div>${nTgl(`types.${def.id}.on`,c.on)}</div>${c.on?ctl:''}</div>`}
+R.notify=()=>{
+ const N=S.notif,prev=buildSchedule().slice(0,12);
+ return head('Хабарландырулар','ақылды еске салу жүйесі')+`
+ <div class="grid g2 mb">
+  <div class="card"><h3>Қосылым күйі</h3><div id="nStatus">${nStatusHtml()}</div><div class="row mt" id="nActions">${nActionsHtml()}</div>
+   <div class="tiny muted mt-s">Хабарландыру қосымша жабық, телефон құлыпталған кезде де келеді, бірақ құрылғыда интернет болмаса уақытында жеткізілуіне кепілдік жоқ: интернет пайда болғанда ғана келеді.</div></div>
+  <div class="card"><h3>Жалпы баптаулар</h3>
+   <label class="f"><span>Кейінге қалдыру (хабарландыру батырмасы үшін)</span><select data-ch="nSet" data-p="snoozeMin" data-num="1">${opts([[10,'10 минут'],[15,'15 минут'],[30,'30 минут'],[60,'60 минут']],N.snoozeMin)}</select></label>
+   <div class="row between" style="margin-bottom:10px"><div><b>Мазаламау режимі</b><div class="tiny muted">Осы уақыт аралығында хабарландыру келмейді</div></div>${nTgl('dnd.on',N.dnd.on)}</div>
+   ${N.dnd.on?`<div class="row small mb" style="margin-bottom:10px"><span class="muted">Басталуы</span>${nTime('dnd.from',N.dnd.from)}<span class="muted">аяқталуы</span>${nTime('dnd.to',N.dnd.to)}</div><div class="tiny muted" style="margin-top:-6px;margin-bottom:10px">Су, әдеттер мен күн қорытындысы өткізіліп жіберіледі, қалғаны аралық аяқталғанда жіберіледі.</div>`:''}
+   <div class="row between" style="margin-bottom:10px"><div><b>Орындалғанға жібермеу</b><div class="tiny muted">Орындалған тапсырма, толған мақсат, тіркелген шығын сияқты істерге еске салмайды</div></div>${nTgl('skipDone',N.skipDone)}</div>
+   <div class="row between" style="margin-bottom:10px"><div><b>Барлық мәтін бейтарап болсын</b><div class="tiny muted">Құлыпталған экранда әрқашан «Жеке еске салу» көрінеді</div></div>${nTgl('neutralAll',N.neutralAll)}</div>
+   <div class="row between"><div><b>Беттің ішінде де көрсету</b><div class="tiny muted">Планер ашық тұрғанда ескерту картасы мен дыбыс (Push қосылмаған болса)</div></div>${nTgl('inApp',N.inApp)}</div></div>
+ </div>
+ <h3 style="font-family:var(--f-title);font-size:28px;margin:6px 0 12px">Санаттар</h3>
+ <div class="grid g2 mb">${NTYPES.map(nTypeCard).join('')}</div>
+ <div class="grid g2">
+  <div class="card"><h3>Жақын хабарландырулар</h3><div class="tiny muted mb" style="margin-bottom:6px">Келесі 14 күнге есептелген кесте. Телефонда көрінетін мәтін көрсетілген.</div>
+   ${prev.length?`<ul class="list">${prev.map(i=>{const d=NTYPE(i.ty);return `<li class="item"><div class="grow"><div class="title">${esc(i.title)} <span class="tiny muted">— ${esc(i.body)}</span></div><div class="meta">${fmtAt(i.at)} · ${d.name}${i.priv?' · 🔒 бейтарап':''}</div></div></li>`}).join('')}</ul>`:'<div class="empty">Жоспарланған хабарландыру жоқ</div>'}</div>
+  <div class="card"><h3>Сервер және құпиялылық</h3>
+   <label class="f"><span>Сервер мекенжайы (планер сол серверден ашылса, бос қалдырыңыз)</span><input type="url" value="${esc(DEV.api||'')}" placeholder="https://mening-omirim.example.com" data-ch="nApi"></label>
+   <label class="f"><span>Қолжетімділік коды (сервер сұраса)</span><input type="password" value="${esc(DEV.code||'')}" autocomplete="off" data-ch="nCode"></label>
+   <h4 style="margin-top:4px">Серверге не жіберіледі?</h4>
+   <div class="small">Тек хабарландыру уақыты, жасырын id және қысқа мәтін. Қаржы, жеке күнделік және етеккір циклі туралы ақпарат серверге жіберілмейді, бұл санаттарда мәтін әрқашан «Жеке еске салу». Дәл қай бөлім ашылатыны тек осы құрылғыда сақталады. Тапсырма мен дедлайн атаулары хабарландыру мәтінінде жүреді; қаламасаңыз, «Барлық мәтін бейтарап» режимін қосыңыз.</div></div>
+ </div>`};
+C.nSet=el=>{const path=el.dataset.p.split('.');let o=S.notif;for(let i=0;i<path.length-1;i++)o=o[path[i]];const k=path[path.length-1];
+ let v;if(el.type==='checkbox')v=el.checked;else if(el.dataset.num)v=num(el.value);else v=el.value;
+ if(el.type==='time'&&!/^\d{2}:\d{2}$/.test(v)){toast('Уақытты таңдаңыз');render();return}
+ if(k==='every')v=clamp(Math.round(v)||120,15,720);
+ o[k]=v;commit()};
+C.nDay=el=>{const a=S.notif.types[el.dataset.t].days,i=+el.dataset.i,p=a.indexOf(i);if(el.checked&&p<0)a.push(i);if(!el.checked&&p>-1)a.splice(p,1);a.sort();commit()};
+C.nApi=async el=>{let v=el.value.trim();if(v&&!/^https?:\/\//i.test(v)){toast('Мекенжай http:// немесе https:// деп басталуы керек');render();return}DEV.api=v.replace(/\/+$/,'');devSave();await idbCfg();toast('Сақталды');if(DEV.enabled){NS.last='';syncSchedule(true)}};
+C.nCode=async el=>{DEV.code=el.value;devSave();await idbCfg();toast('Сақталды')};
+A.pushEnable=pushEnable;A.pushDisable=pushDisable;
+A.nSync=async()=>{NS.last='';await syncSchedule(true);toast(NS.serverOk?'Кесте серверге жіберілді':'Қате: '+NS.err)};
+A.nTestLocal=async()=>{
+ if(!('Notification' in window)){toast('Бұл браузер хабарландыруды қолдамайды');return}
+ let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+ if(p!=='granted'){toast('Алдымен хабарландыруға рұқсат беріңіз');refreshNs();return}
+ const title='Сынақ хабарландыру',o={body:'Хабарландырулар осы құрылғыда көрсетіледі.',icon:'icons/icon-192.png',badge:'icons/badge-96.png',tag:'test-local',lang:'kk',data:{id:'test',url:'./'}};
+ try{const reg='serviceWorker' in navigator?await navigator.serviceWorker.getRegistration():null;if(reg)await reg.showNotification(title,o);else new Notification(title,o)}
+ catch(e){try{new Notification(title,o)}catch(e2){toast('Көрсету мүмкін болмады: '+e2.message)}}refreshNs()};
+A.nTestServer=async()=>{try{await api('/api/test',{method:'POST'});toast('Сынақ хабарландыру жіберілді, бірнеше секундта келеді')}catch(e){toast('Сынақ жіберілмеді: '+e.message)}};
+/* ================== ІСКЕ ҚОСУ ================== */
+(function init(){
+ let h='';try{h=location.hash.slice(1)}catch(e){}if(SECTIONS.find(s=>s.id===h))U.sec=h;
+ render();setInterval(tick,1000);nInit();
+ window.addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+ window.addEventListener('beforeunload',save);
+})();
+</script>
+</body>
+</html>

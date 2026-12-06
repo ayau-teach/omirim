@@ -1,0 +1,25 @@
+{
+  "name": "Менің өмірім",
+  "short_name": "Өмірім",
+  "description": "Жеке цифрлық планер: жоспар, дедлайн, диплом, қаржы, әдеттер және ақылды еске салу.",
+  "lang": "kk",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF9F5",
+  "theme_color": "#F8E5DC",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Күндік жоспар", "url": "./#daily", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Шұғыл дедлайндар", "url": "./#deadlines", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Хабарландырулар", "url": "./#notify", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

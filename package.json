@@ -1,0 +1,17 @@
+{
+  "name": "menin-omirim-push",
+  "version": "1.0.0",
+  "description": "Менің өмірім — PWA планері және Web Push сервері",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "server/server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/server.js",
+    "keys": "node -e \"const k=require('web-push').generateVAPIDKeys();console.log('VAPID_PUBLIC_KEY='+k.publicKey);console.log('VAPID_PRIVATE_KEY='+k.privateKey)\""
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "web-push": "^3.6.7"
+  }
+}
